@@ -1,4 +1,4 @@
-1. Create Model
+1. Create a Model called Project inside the `Models` folder
 ```c#
 namespace TaskManagement.Models
 {
@@ -13,6 +13,7 @@ namespace TaskManagement.Models
     }
 }
 ```
+
 2. Create a Folder named `Data` and add a class called ApplicationDbContext
    - type `ctor + tab tab` to create construction method
 ```c#
@@ -33,12 +34,14 @@ namespace TaskManagement.Data
     }
 }
 ```
+
 3. add the following in the `appsettings.json`
 ```json
 "ConnectionStrings": {
     "DefaultConnection" : "Server =.;Database=ptr;Trusted_Connection=True;MultipleActiveResultSets=True"
   },
 ```
+
 4. add a services `AddDbContext`  in the `Startup.cs`
 ```c#
    public void ConfigureServices(IServiceCollection services)
@@ -49,9 +52,11 @@ namespace TaskManagement.Data
        services.AddControllersWithViews();
    }
 ```
+
 5.Install NuGet package
   - Install Microsoft.EntityFrameworkCore.Tools
   - PM> add-migration addCategoryToDatabase
+
 6. After that the system will add a folder called `Migrations` with the following class for you
 ```c#
 namespace TaskManagement.Migrations
