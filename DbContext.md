@@ -49,8 +49,7 @@ namespace TaskManagement.Data
        services.AddControllersWithViews();
    }
 ```
-5.
-- Install NuGet package
+5.Install NuGet package
   - Install Microsoft.EntityFrameworkCore.Tools
   - PM> add-migration addCategoryToDatabase
 6. After that the system will add a folder called `Migrations` with the following class for you
