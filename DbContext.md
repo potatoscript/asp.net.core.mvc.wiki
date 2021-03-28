@@ -91,6 +91,10 @@ namespace TaskManagement.Migrations
 }
 ```
 
+7. Type `update-database` in the `package manager console` to push this migration to the database
+``` 
+PM> update-database
+```
 
 
 
