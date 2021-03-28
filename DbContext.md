@@ -1,0 +1,93 @@
+1. Create Model
+```c#
+namespace TaskManagement.Models
+{
+    public class Project
+    {
+        
+        public int Id { get; set; }
+        public string name { get; set; }
+        public string pic { get; set; }
+        public string duedate { get; set; }
+        public string detail { get; set; }
+    }
+}
+```
+2. Create a Folder named `Data` and add a class called ApplicationDbContext
+   - type `ctor + tab tab` to create construction method
+```c#
+namespace TaskManagement.Data
+{
+    public class ApplicationDbContext : DbContext
+    {
+        //type ctor + tab tab
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext>options): base(options)
+        {
+
+        }
+
+        // type prop + tab tab
+        // Projcet entity
+        public DbSet<Project> Project { get; set; }
+
+    }
+}
+```
+3. add the following in the `appsettings.json`
+```json
+"ConnectionStrings": {
+    "DefaultConnection" : "Server =.;Database=ptr;Trusted_Connection=True;MultipleActiveResultSets=True"
+  },
+```
+4. add a services `AddDbContext`  in the `Startup.cs`
+```c#
+   public void ConfigureServices(IServiceCollection services)
+   {
+       services.AddDbContext<ApplicationDbContext>(options =>
+       options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection")));
+
+       services.AddControllersWithViews();
+   }
+```
+5.
+- Install NuGet package
+  - Install Microsoft.EntityFrameworkCore.Tools
+  - PM> add-migration addCategoryToDatabase
+6. After that the system will add a folder called `Migrations` with the following class for you
+```c#
+namespace TaskManagement.Migrations
+{
+    public partial class addCategoryToDatabase : Migration
+    {
+        protected override void Up(MigrationBuilder migrationBuilder)
+        {
+            migrationBuilder.CreateTable(
+                name: "Project",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    name = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    pic = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    duedate = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    detail = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Project", x => x.Id);
+                });
+        }
+
+        protected override void Down(MigrationBuilder migrationBuilder)
+        {
+            migrationBuilder.DropTable(
+                name: "Project");
+        }
+    }
+}
+```
+
+
+
+
+
