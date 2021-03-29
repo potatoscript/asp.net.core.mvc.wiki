@@ -5,4 +5,4 @@
 | [Create new Data](https://github.com/potatoscript/asp.net.core.mvc/wiki/Create-Data)| Insert data into Database and display it in the View|
 | [DbContext](https://github.com/potatoscript/asp.net.core.mvc/wiki/DbContext)| Connect to SqlDatabase|
 | [List Data](https://github.com/potatoscript/asp.net.core.mvc/wiki/List-Data)| Create a List to display data from database|
-| [NpgSql Database](https://github.com/potatoscript/asp.net.core.mvc/wiki/NpgSql)| Connect to NpgSQL Database|
+| [NpgSql Database](https://github.com/potatoscript/asp.net.mvc/wiki/Connect-Database)| Connect to NpgSQL Database|
