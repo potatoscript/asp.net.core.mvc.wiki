@@ -4,6 +4,7 @@
 | [Basic](https://github.com/potatoscript/asp.net.core.mvc/wiki/Basic)| Introduction to Core MVC concept|
 | [Create new Data](https://github.com/potatoscript/asp.net.core.mvc/wiki/Create-Data)| Insert data into Database and display it in the View|
 | [DbContext](https://github.com/potatoscript/asp.net.core.mvc/wiki/DbContext)| Connect to SqlDatabase|
+| [Font Awesome](https://github.com/potatoscript/asp.net.core.mvc/wiki/Font Awsome)|https://fontawesome.com/|
 | [List Data](https://github.com/potatoscript/asp.net.core.mvc/wiki/List-Data)| Create a List to display data from database|
 | [NpgSql Database](https://github.com/potatoscript/asp.net.mvc/wiki/Connect-Database)| Connect to NpgSQL Database|
 | [Validation](https://github.com/potatoscript/asp.net.mvc/wiki/Validation)| Check the input text value |
