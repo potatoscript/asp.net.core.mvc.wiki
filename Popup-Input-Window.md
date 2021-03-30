@@ -17,15 +17,15 @@
 2. Create a button called `Create New` in the List.cshtml with `showInPopup` onclick function
 ```cshtml
     <div class="row pt-4">
-            <div class="col-6">
-                <h2 class="text-primary">Project List</h2>
-            </div>
-            <div class="col-6 text-right">
-                <a onclick="showInPopup('@Url.Action("Create","Project",null,Context.Request.Scheme)','Create New');" 
-                    class="btn btn-primary">
-                    <i class="fas fa-plus"></i> &nbsp; Create New
-                </a>
-            </div>
+       <div class="col-6">
+          <h2 class="text-primary">Project List</h2>
+       </div>
+       <div class="col-6 text-right">
+          <a onclick="showInPopup('@Url.Action("Create","Project",null,Context.Request.Scheme)','Create New');" 
+             class="btn btn-primary">
+                <i class="fas fa-plus"></i> &nbsp; Create New
+          </a>
+        </div>
     </div>
 ```
 3. Create the `showInPoup()` function in your javascript file `site.js`
