@@ -1,6 +1,6 @@
 ### home
 
-|||
+||jQuery ajax crud in asp.net core mvc|
 |---|---|
 | ■ [Get Method](#Get-Method)|Ajax Http GET to display the Create View in a model|
 | ■ [Post Method](#Post-Method)|Ajax Http Post to post data to database and check the validation and update the database data|
