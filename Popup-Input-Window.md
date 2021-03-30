@@ -25,6 +25,7 @@
     </div>
 ```
 [home](#home)
+
 2. Create a button called `Create New` in the List.cshtml with `showInPopup` onclick function
 ```cshtml
     <div class="row pt-4">
@@ -40,6 +41,7 @@
     </div>
 ```
 [home](#home)
+
 3. Create the `showInPoup()` function in your javascript file `site.js`
 ```js
 function showInPopup(url, title) {
@@ -76,6 +78,7 @@ function showInPopup(url, title) {
 }
 ```
 [home](#home)
+
 4. To hide the master layout in the popup window: type `Layout=null` in the View
 ```cshtml
 @{
@@ -84,6 +87,7 @@ function showInPopup(url, title) {
 }
 ```
 [home](#home)
+
 ### Post-Method
 1. Create a Helper Class with RenderRazorViewToString Method `Helper.RenderRazorViewToString`
    - to fetch the html content of Create View
@@ -123,6 +127,7 @@ namespace TaskManagement
 }
 ```
 [home](#home)
+
 2. And use the helper in the Controller of Action `Create`
 ```c#
 public IActionResult Create()
@@ -172,6 +177,7 @@ public IActionResult Create()
         }
 ```
 [home](#home)
+
 3. Create the Read() Method to get the data list from the database for display in the List View (to update the list after Create new )
 ```c#
    public List<Project> Read()
@@ -207,10 +213,13 @@ public IActionResult Create()
         }
 ```
 [home](#home)
+
 4. ANd use the jQuery for the submit At the View of `Create.cshtml`
 ```c#
 <form asp-action="Create" onsubmit="return jQueryAjaxPost(this);" autocomplete="off">
 ```
+[home](#home)
+
 5. Create the JQueryAjaxPost() in the javascript file of `site.js`
 ```js
 function jQueryAjaxPost(form) {
