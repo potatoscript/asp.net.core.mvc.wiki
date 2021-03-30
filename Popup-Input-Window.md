@@ -23,6 +23,7 @@
         </div>
     </div>
 ```
+[home](#home)
 2. Create a button called `Create New` in the List.cshtml with `showInPopup` onclick function
 ```cshtml
     <div class="row pt-4">
@@ -37,6 +38,7 @@
         </div>
     </div>
 ```
+[home](#home)
 3. Create the `showInPoup()` function in your javascript file `site.js`
 ```js
 function showInPopup(url, title) {
@@ -70,18 +72,16 @@ function showInPopup(url, title) {
                 })
         }
     })
-
 }
 ```
+[home](#home)
 4. To hide the master layout in the popup window: type `Layout=null` in the View
 ```cshtml
 @{
     ViewData["Title"] = "Create";
     Layout = null;
-
 }
 ```
-
 [home](#home)
 ### Post-Method
 1. Create a Helper Class with RenderRazorViewToString Method `Helper.RenderRazorViewToString`
@@ -121,6 +121,7 @@ namespace TaskManagement
     }
 }
 ```
+[home](#home)
 2. And use the helper in the Controller of Action `Create`
 ```c#
 public IActionResult Create()
@@ -169,6 +170,7 @@ public IActionResult Create()
             return Json(new { isValid = false, html = Helper.RenderRazorViewToString(this,"Create",model) });
         }
 ```
+[home](#home)
 3. Create the Read() Method to get the data list from the database for display in the List View (to update the list after Create new )
 ```c#
    public List<Project> Read()
@@ -203,6 +205,7 @@ public IActionResult Create()
             return model;
         }
 ```
+[home](#home)
 4. ANd use the jQuery for the submit At the View of `Create.cshtml`
 ```c#
 <form asp-action="Create" onsubmit="return jQueryAjaxPost(this);" autocomplete="off">
@@ -210,9 +213,7 @@ public IActionResult Create()
 5. Create the JQueryAjaxPost() in the javascript file of `site.js`
 ```js
 function jQueryAjaxPost(form) {
-    
     try {
-
         jQuery.ajax({
             type: "POST",
             url: form.action,
@@ -221,9 +222,7 @@ function jQueryAjaxPost(form) {
             processData: false,
             success: function (res) {
                 if (res.isValid) {
-
                     jQuery("#view-all").html(res.html);
-                    
                     jQuery("#form-modal .modal-body").html("");
                     jQuery("#form-modal .modal-title").html("");
                     jQuery("#form-modal").modal('hide');
@@ -242,7 +241,8 @@ function jQueryAjaxPost(form) {
     return false;
 }
 ``` 
-### #Partial-View
+[home](#home)
+### Partial-View
 6. Finally create a partial for the List.cshtml view for ajax http post result inject the latest html content to it
 - the List View `List.cshtml`
 ```cshtml
@@ -314,7 +314,7 @@ function jQueryAjaxPost(form) {
     }
 </div>
 ```
-
+[home](#home)
 
 
 
