@@ -7,6 +7,7 @@
 | [Font Awesome](https://github.com/potatoscript/asp.net.core.mvc/wiki/Font-Awsome)|https://fontawesome.com/|
 | [List Data](https://github.com/potatoscript/asp.net.core.mvc/wiki/List-Data)| Create a List to display data from database|
 | [NpgSql Database](https://github.com/potatoscript/asp.net.mvc/wiki/Connect-Database)| Connect to NpgSQL Database|
+| [Passing data to View](https://github.com/potatoscript/asp.net.core.mvc/wiki/Passing-Data-to-View)| Select table get Id and display the relevant data to the View|
 | [Popup Input Window](https://github.com/potatoscript/asp.net.core.mvc/wiki/Popup-Input-Window)| Show the other View in popup window|
 | [Validation](https://github.com/potatoscript/asp.net.mvc/wiki/Validation)| Check the input text value |
 
