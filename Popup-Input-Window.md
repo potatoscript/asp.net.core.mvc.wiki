@@ -4,7 +4,7 @@
 |---|---|
 | ■ [Get Method](#Get-Method)|Ajax Http GET to display the Create View in a model|
 | ■ [Post Method](#Post-Method)|Ajax Http Post to post data to database and check the validation and update the database data|
-| ■ [Create partial view](#Partial-View)| `@await Html.PartialAsync("_List", Model);`
+| ■ [Partial view](#Partial-View)| `@await Html.PartialAsync("_List", Model);`
 [home](#home)
 ### Get-Method
 1. Create a form-modal in the _Layout.cshtml
