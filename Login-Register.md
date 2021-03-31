@@ -10,13 +10,8 @@
      ```c#
         public void ConfigureServices(IServiceCollection services)
         {
-            services.AddDbContext<ApplicationDbContext>(options =>
-                options.UseSqlServer(
-                    Configuration.GetConnectionString("DefaultConnection")));
-            services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
-                .AddEntityFrameworkStores<ApplicationDbContext>();
             services.AddControllersWithViews();
-            services.AddRazorPages();
+            services.AddRazorPages(); // add this line
         }
      ```
      - under `Configure`
@@ -39,14 +34,14 @@
             app.UseRouting();
 
             app.UseAuthentication();
-            app.UseAuthorization(); //add this
+            app.UseAuthorization(); //add this line
 
             app.UseEndpoints(endpoints =>
             {
                 endpoints.MapControllerRoute(
                     name: "default",
                     pattern: "{controller=Home}/{action=Index}/{id?}");
-                endpoints.MapRazorPages(); //add this
+                endpoints.MapRazorPages(); //add this line 
             });
         }
     ```   
