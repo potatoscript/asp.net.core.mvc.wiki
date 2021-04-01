@@ -1,5 +1,5 @@
 ### home
-|Create a custom input field for the Register form:||
+|Item|Create a custom input field for the Register form:|
 |---|---|
 | ■ [Manually Add the Identity](#Manually-Add-Identity)||
 | ■ [Modify Login Layout](#Modify-Login-Layout)||
