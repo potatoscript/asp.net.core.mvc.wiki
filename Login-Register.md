@@ -1,4 +1,5 @@
 ### home
+- Create a custom input field for the Register form:
 
 1. ProjectName -> Add -> `New Scaffolded Item` -> `Identity` -> Add -> Select an existing layout `_Layout.cshtml` ->
    tick `Account\Login` and `Account\Register` -> New Data Context class named it `AuthSystem.Data.AuthDbCOntext` ->
@@ -47,6 +48,7 @@
     ```   
 
 [home](#home) 
+
 3. To show the `Log in` page and `Register` page together in the dash control header layout
    - and a `layout` in folder `Pages`
    - right click on `Pages` -> Add -> New Item -> Select Razor Layout and name it as `_AuthLayout.cshtml`
@@ -97,16 +99,99 @@
    ```
 
 [home](#home) 
+
 4. Register.cshtml
    ```cshtml
-
+      @page
+      @model RegisterModel
+      @{
+          ViewData["Title"] = "Register";
+          Layout = "~/Areas/Identity/Pages/_AuthLayout.cshtml";
+      }
+        <form asp-route-returnUrl="@Model.ReturnUrl" method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="row">
+                <div class="col-md-5">
+                    <label asp-for="Input.Name"></label>
+                    <input asp-for="Input.Name" class="form-control" />
+                    <span asp-validation-for="Input.Name" class="text-danger"></span>
+                </div>
+                <div class="col-md-5">
+                    <label asp-for="Input.Department"></label>
+                    <input asp-for="Input.Department" class="form-control" />
+                    <span asp-validation-for="Input.Department" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-5">
+                    <label asp-for="Input.Email"></label>
+                    <input asp-for="Input.Email" class="form-control" />
+                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-5">
+                    <label asp-for="Input.Password"></label>
+                    <input asp-for="Input.Password" class="form-control" />
+                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                </div>
+                <div class="col-md-5">
+                    <label asp-for="Input.ConfirmPassword"></label>
+                    <input asp-for="Input.ConfirmPassword" class="form-control" />
+                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                </div>
+            </div>
+            <br>
+            <button type="submit" class="btn btn-primary">Register</button>
+        </form>
+       @section Scripts {
+          <partial name="_ValidationScriptsPartial" />
+       }
    ```
 
 [home](#home) 
-5. `_LoginPartial.cshtml` - show user is logged in or not status
 
+5. `_LoginPartial.cshtml` - show after login success
+```cshtml
+   @using Microsoft.AspNetCore.Identity
+@using TaskManagement.Areas.Identity.Data
+
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="navbar-nav">
+@if (SignInManager.IsSignedIn(User))
+{
+
+    <li class="nav-item mx-5">
+        <ul class="navbar-nav flex-grow-1">
+            <li class="nav-item">
+                <a class="btn btn-outline-dark mx-2" asp-area="" asp-controller="Project" asp-action="Index">HOME</a>
+            </li>
+            <li class="nav-item">
+                <a class="btn btn-outline-dark mx-2" asp-area="" asp-controller="Project" asp-action="List">PROJECT</a>
+            </li>
+            <li class="nav-item">
+                <a class="btn btn-outline-dark mx-2" asp-area="" asp-controller="Project" asp-action="Search">Search</a>
+            </li>
+        </ul>
+    </li>
+
+    <li class="nav-item">
+        <a id="manage" class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Hello @UserManager.GetUserName(User)!</a>
+    </li>
+    <li class="nav-item">
+        <form id="logoutForm" class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+            <button id="logout" type="submit" class="nav-link btn btn-link text-dark">Logout</button>
+        </form>
+    </li>
+}
+
+</ul>
+```
 
 [home](#home) 
+
 6. Show the partial view into our main layout with `<partial name="_LoginPartial.cshtml"/>` as below
   ```cshtml
      <header>
@@ -121,9 +206,108 @@
     </header>
   ```
 
+[home](#home) 
 
+7. At `IdentityHostingStartup.cs` 
+   set the `options.SignIn.RequireConfirmedAccount = false ` to false if you not going to signin via confirm your email account
+  ```c#
+     services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = false)
+                    .AddEntityFrameworkStores<AuthDbContext>();
+  ```
 
+8. Add the addition input fields in the `ApplicationUser.cs` inside the `Data` folder
+```c#
+namespace TaskManagement.Areas.Identity.Data
+{
+    // Add profile data for application users by adding properties to the TaskManagementUser class
+    public class ApplicationUser : IdentityUser
+    {
+        [PersonalData]
+        [Column(TypeName = "nvarchar(100)")]
+        public string Name { get; set; }
 
+        [PersonalData]
+        [Column(TypeName = "nvarchar(100)")]
+        public string Department { get; set; }
+    }
+}
+```
+[home](#home) 
+
+9. Add these additional fiels in the `Register.cshtml.cs` as well
+```c#
+public class InputModel
+        {
+
+            [Required]
+            [Display(Name = "Name")]
+            public string Name { get; set; }
+
+            [Required]
+            [Display(Name = "Department")]
+            public string Department { get; set; }
+
+            [Required]
+            [EmailAddress]
+            [Display(Name = "Email")]
+            public string Email { get; set; }
+
+            [Required]
+            [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
+            [DataType(DataType.Password)]
+            [Display(Name = "Password")]
+            public string Password { get; set; }
+
+            [DataType(DataType.Password)]
+            [Display(Name = "Confirm password")]
+            [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
+            public string ConfirmPassword { get; set; }
+        }
+
+        public async Task<IActionResult> OnPostAsync(string returnUrl = null)
+        {
+            returnUrl = returnUrl ?? Url.Content("~/");
+            ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
+            if (ModelState.IsValid)
+            {
+                var user = new ApplicationUser { 
+                    UserName = Input.Email, 
+                    Email = Input.Email,
+                    Name = Input.Name,
+                    Department = Input.Department
+                };
+
+                // other code block........
+            }
+         }
+```
+
+[home](#home) 
+
+10. To prevent user edit the url to get to the page 
+   - add the `Response.Redirect("/")` to `Login.cshtml.cs` and  `Register.cshtml.cs`
+```c#
+        public async Task OnGetAsync(string returnUrl = null)
+        {
+            if (User.Identity.IsAuthenticated)
+            {
+                Response.Redirect("/");
+            }
+            ReturnUrl = returnUrl;
+            ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
+        }
+```
+  - and add `[Authorize]` in the `Controller`
+```c#
+namespace TaskManagement.Controllers
+{
+    [Authorize]
+    public class ProjectController : Controller
+    {
+       // code block
+    }
+}
+```
 
 
 
