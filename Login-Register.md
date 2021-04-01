@@ -1,6 +1,13 @@
 ### home
-- Create a custom input field for the Register form:
+|Create a custom input field for the Register form:||
+|---|---|
+| ■ [Manually Add the Identity](#Manually-Add-Identity)||
+| ■ [Modify Login Layout](#Modify-Login-Layout)||
+| ■ [Add LoginPartial View](#Add-LoginPartial-View)||
+| ■ [Setup Additional Fields](#Setup-Additional-Fields)||
+| ■ [Prevent the Unauthorize Login](#Prevent-Unauthorize-Login)||
 
+### Manually-Add-Identity
 1. ProjectName -> Add -> `New Scaffolded Item` -> `Identity` -> Add -> Select an existing layout `_Layout.cshtml` ->
    tick `Account\Login` and `Account\Register` -> New Data Context class named it `AuthSystem.Data.AuthDbCOntext` ->
    New user class type `ApplicationUser` -> Add
@@ -48,7 +55,7 @@
     ```   
 
 [home](#home) 
-
+### Modify-Login-Layout
 3. To show the `Log in` page and `Register` page together in the dash control header layout
    - and a `layout` in folder `Pages`
    - right click on `Pages` -> Add -> New Item -> Select Razor Layout and name it as `_AuthLayout.cshtml`
@@ -82,7 +89,6 @@
       </div>
       @section Scripts{
           @RenderSection("Scripts", required: false)
-
          <script>
              jQuery(function () {
                 var current = location.pathname;
@@ -150,7 +156,7 @@
    ```
 
 [home](#home) 
-
+### Add-LoginPartial-View
 5. `_LoginPartial.cshtml` - show after login success
 ```cshtml
    @using Microsoft.AspNetCore.Identity
@@ -162,7 +168,6 @@
 <ul class="navbar-nav">
 @if (SignInManager.IsSignedIn(User))
 {
-
     <li class="nav-item mx-5">
         <ul class="navbar-nav flex-grow-1">
             <li class="nav-item">
@@ -176,7 +181,6 @@
             </li>
         </ul>
     </li>
-
     <li class="nav-item">
         <a id="manage" class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Hello @UserManager.GetUserName(User)!</a>
     </li>
@@ -186,7 +190,6 @@
         </form>
     </li>
 }
-
 </ul>
 ```
 
@@ -207,7 +210,7 @@
   ```
 
 [home](#home) 
-
+### Setup-Additional-Fields
 7. At `IdentityHostingStartup.cs` 
    set the `options.SignIn.RequireConfirmedAccount = false ` to false if you not going to signin via confirm your email account
   ```c#
@@ -238,7 +241,6 @@ namespace TaskManagement.Areas.Identity.Data
 ```c#
 public class InputModel
         {
-
             [Required]
             [Display(Name = "Name")]
             public string Name { get; set; }
@@ -283,7 +285,7 @@ public class InputModel
 ```
 
 [home](#home) 
-
+### Prevent-Unauthorize-Login
 10. To prevent user edit the url to get to the page 
    - add the `Response.Redirect("/")` to `Login.cshtml.cs` and  `Register.cshtml.cs`
 ```c#
