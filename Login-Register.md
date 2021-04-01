@@ -4,7 +4,7 @@
 | ■ [Manually Add the Identity](#Manually-Add-Identity)||
 | ■ [Modify Login Layout](#Modify-Login-Layout)||
 | ■ [Add LoginPartial View](#Add-LoginPartial-View)||
-| ■ [Setup Additional Fields](#Setup-Additional-Fields)||
+| ■ [Setup Additional Fields](#Setup-Additional-Fields)|**Important** set the `options.SignIn.RequireConfirmedAccount = false ` if you don't want to confirm your login with email|
 | ■ [Prevent the Unauthorize Login](#Prevent-Unauthorize-Login)||
 
 ### Manually-Add-Identity
