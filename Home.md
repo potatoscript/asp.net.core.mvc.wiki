@@ -4,6 +4,7 @@
 | [Basic](https://github.com/potatoscript/asp.net.core.mvc/wiki/Basic)| Introduction to Core MVC concept|
 | [Create new Data](https://github.com/potatoscript/asp.net.core.mvc/wiki/Create-Data)| Insert data into Database and display it in the View|
 | [DbContext](https://github.com/potatoscript/asp.net.core.mvc/wiki/DbContext)| Connect to SqlDatabase|
+| [Deploy or Publish](https://github.com/potatoscript/asp.net.core.mvc/wiki/Deploy-Publish)| Deploy and Host ASP.NET CORE Application on IIS|
 | [Font Awesome](https://github.com/potatoscript/asp.net.core.mvc/wiki/Font-Awsome)|https://fontawesome.com/|
 | [List Data](https://github.com/potatoscript/asp.net.core.mvc/wiki/List-Data)| Create a List to display data from database|
 | [Login & Register](https://github.com/potatoscript/asp.net.core.mvc/wiki/Login-Register)| Login and Registration Form|
