@@ -6,6 +6,7 @@
 | ■ [Add LoginPartial View](#Add-LoginPartial-View)||
 | ■ [Setup Additional Fields](#Setup-Additional-Fields)|**Important** set the `options.SignIn.RequireConfirmedAccount = false ` if you don't want to confirm your login with email|
 | ■ [Prevent the Unauthorize Login](#Prevent-Unauthorize-Login)||
+| ■ [Update Database](#Update-Database)|Create Database and Table|
 
 ### Manually-Add-Identity
 1. ProjectName -> Add -> `New Scaffolded Item` -> `Identity` -> Add -> Select an existing layout `_Layout.cshtml` ->
@@ -311,8 +312,14 @@ namespace TaskManagement.Controllers
 }
 ```
 [home](#home) 
-
-
+### Update-Database
+- Finally you need to `Add-Migration` and `Update-Database` to create the database and tables
+```
+PM> Add-Migration "Initial-Create"
+```
+```
+PM> Update-Database
+```
 
 
 
