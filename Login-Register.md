@@ -61,6 +61,7 @@
    - and a `layout` in folder `Pages`
    - right click on `Pages` -> Add -> New Item -> Select Razor Layout and name it as `_AuthLayout.cshtml`
    - And input the following content inside it
+   - ***you must use ~ *** in the link address
    ```cshtml
       @{
           Layout = "/Views/Shared/_Layout.cshtml";
@@ -71,10 +72,10 @@
                   <div class="card-header">
                       <ul class="nav nav-tabs card-header-tabs">
                           <li class="nav-item">
-                              <a class="nav-link" href="/Identity/Account/Login">Sign In</a>
+                              <a class="nav-link" href="~/Identity/Account/Login">Sign In</a>
                           </li>
                           <li class="nav-item">
-                              <a class="nav-link" href="/Identity/Account/Register">Sign Up</a>
+                              <a class="nav-link" href="~/Identity/Account/Register">Sign Up</a>
                           </li>
                       </ul>
                   </div>
