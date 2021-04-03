@@ -16,3 +16,7 @@
 7. Install SqlLocalDb at https://download.microsoft.com/download/7/c/1/7c14e92e-bdcb-4f89-b7cf-93543e7112d1/SsqlLocalDB.msi
 
 8. Change Identity in DefaultAppPool to LocalSystem
+   - right click on the application folder in IIS Manager and select `Manage Application`
+   -    
+
+
