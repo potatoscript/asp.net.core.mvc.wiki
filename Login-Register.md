@@ -55,6 +55,20 @@
         }
     ```   
 
+- set the ConnectionStrings at `appsettings.json` setting for PostgreSQL database
+```json
+   "ConnectionStrings": {
+    "AuthDbContextConnection": 
+      "Server=localhost;Port=5432;Database=limauth;User Id=ptr;Password=ptr"
+  }
+```
+- set the ConnectionStrings at `appsettings.json` setting for SQLlocalDB
+```json
+   "ConnectionStrings": {
+    "AuthDbContextConnection": "Server=(localdb)\\MSSQLLocalDB;Database=LimAuthDB;Trusted_Connection=True;MultipleActiveResultSets=true"
+  },
+```
+
 [home](#home) 
 ### Modify-Login-Layout
 3. To show the `Log in` page and `Register` page together in the dash control header layout
