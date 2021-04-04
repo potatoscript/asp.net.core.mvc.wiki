@@ -2,6 +2,7 @@
 |Item|Create a custom input field for the Register form:|
 |---|---|
 | ■ [Manually Add the Identity](#Manually-Add-Identity)||
+| ■ [Configuration for PostgreSQL](#PostgreSQL-Configuration)||
 | ■ [Modify Login Layout](#Modify-Login-Layout)||
 | ■ [Add LoginPartial View](#Add-LoginPartial-View)||
 | ■ [Setup Additional Fields](#Setup-Additional-Fields)|**Important** set the `options.SignIn.RequireConfirmedAccount = false ` if you don't want to confirm your login with email|
@@ -14,8 +15,8 @@
    New user class type `ApplicationUser` -> Add
    - The above will create a folder called Areas->Identity - Data and - Pages for you
 
-2. Next Edit the `Startup.cs`
-   - under `ConfigureServices(IServiceCollection services)`
+### PostgreSQL-Configuration 
+   - Edit the `Startup.cs` under `ConfigureServices(IServiceCollection services)`
      ```c#
         public void ConfigureServices(IServiceCollection services)
         {
@@ -67,6 +68,26 @@
    "ConnectionStrings": {
     "AuthDbContextConnection": "Server=(localdb)\\MSSQLLocalDB;Database=LimAuthDB;Trusted_Connection=True;MultipleActiveResultSets=true"
   },
+```
+- Remove the `Micorosoft.EntityFrameworkCore.SqlServer` from the Packages under Dependencies
+- Add the PostgreSQL packages: 
+  - right click on the project in the solution explorer
+  - click on Manage NuGet Packages...
+  - Navigate to the Browse menu and search for `Npgsql.EntityFrameWorkCore.PostgreSQL` and install it.
+
+- Edit the `IdentityHostingStartup.cs` 
+   - add the services.AddDbContext as below  
+```c#
+    builder.ConfigureServices((context, services) => {
+      services.AddDbContext<AuthDbContext>(options =>
+            options.UseNpgsql(
+            context.Configuration.GetConnectionString("AuthDbContextConnection"))
+    );
+```
+   - set the `options.SignIn.RequireConfirmedAccount = false ` to false if you not going to signin via confirm your email account
+```c#
+     services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = false)
+                    .AddEntityFrameworkStores<AuthDbContext>();
 ```
 
 [home](#home) 
@@ -122,7 +143,7 @@
 
 [home](#home) 
 
-4. Register.cshtml
+- Register.cshtml
    ```cshtml
       @page
       @model RegisterModel
@@ -173,7 +194,7 @@
 
 [home](#home) 
 ### Add-LoginPartial-View
-5. `_LoginPartial.cshtml` - show after login success
+- `_LoginPartial.cshtml` - show after login success
 ```cshtml
    @using Microsoft.AspNetCore.Identity
 @using TaskManagement.Areas.Identity.Data
@@ -211,7 +232,7 @@
 
 [home](#home) 
 
-6. Show the partial view into our main layout with `<partial name="_LoginPartial.cshtml"/>` as below
+- Show the partial view into our main layout with `<partial name="_LoginPartial.cshtml"/>` as below
   ```cshtml
      <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
@@ -227,23 +248,7 @@
 
 [home](#home) 
 ### Setup-Additional-Fields
-7. At `IdentityHostingStartup.cs` 
-   set the `options.SignIn.RequireConfirmedAccount = false ` to false if you not going to signin via confirm your email account
-  ```c#
-     services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = false)
-                    .AddEntityFrameworkStores<AuthDbContext>();
- 
-  ```
-  - for PostgreSQL database
-```c#
-    builder.ConfigureServices((context, services) => {
-      services.AddDbContext<AuthDbContext>(options =>
-            options.UseNpgsql(
-            context.Configuration.GetConnectionString("AuthDbContextConnection"))
-    );
-```
-
-8. Add the addition input fields in the `ApplicationUser.cs` inside the `Data` folder
+- Add the addition input fields in the `ApplicationUser.cs` inside the `Data` folder
 ```c#
 namespace TaskManagement.Areas.Identity.Data
 {
