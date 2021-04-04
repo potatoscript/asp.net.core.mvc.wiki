@@ -13,7 +13,8 @@
 6. Convert website folder to Application IIS Manager by right click on the folder in IIS Manager and
    select `convert to application`
 
-7. Install SqlLocalDb at https://download.microsoft.com/download/7/c/1/7c14e92e-bdcb-4f89-b7cf-93543e7112d1/SsqlLocalDB.msi
+7. Install SqlLocalDb at 
+   https://microsoft-sql-server-express-localdb.software.informer.com/download/
 
 8. Change Identity in DefaultAppPool to LocalSystem
    - right click on the application folder in IIS Manager and select `Manage Application`
