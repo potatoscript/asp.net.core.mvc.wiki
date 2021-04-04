@@ -4,6 +4,7 @@
    - tick the Databases and Entity Framework Migrations
 
 3. Install the .NET Core Hosting Bundle at 
+
    https://dotnet.microsoft.com/permalink/dotnetcore-current-windows-runtime-bundle-installer
 
 4. Install ASP.NET Core Runtime 3.1.7 if got version problem then use 1.1.13
