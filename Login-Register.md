@@ -218,7 +218,16 @@
   ```c#
      services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = false)
                     .AddEntityFrameworkStores<AuthDbContext>();
+ 
   ```
+  - for PostgreSQL database
+```c#
+    builder.ConfigureServices((context, services) => {
+      services.AddDbContext<AuthDbContext>(options =>
+            options.UseNpgsql(
+            context.Configuration.GetConnectionString("AuthDbContextConnection"))
+    );
+```
 
 8. Add the addition input fields in the `ApplicationUser.cs` inside the `Data` folder
 ```c#
@@ -237,6 +246,22 @@ namespace TaskManagement.Areas.Identity.Data
     }
 }
 ```
+- for PostgreSQL database ( use `character varying` rather than `nvarchar` )
+```c#
+public class ApplicationUser : IdentityUser
+    {
+        [PersonalData]
+        [Column(TypeName = "character varying(100)")]
+        public string Name { get; set; }
+
+        [PersonalData]
+        [Column(TypeName = "character varying(100)")]
+        public string Department { get; set; }
+    }
+```
+
+
+
 [home](#home) 
 
 9. Add these additional fiels in the `Register.cshtml.cs` as well
