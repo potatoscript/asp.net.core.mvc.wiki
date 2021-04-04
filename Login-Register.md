@@ -5,7 +5,7 @@
 | ■ [Configuration for PostgreSQL](#PostgreSQL-Configuration)||
 | ■ [Modify Login Layout](#Modify-Login-Layout)||
 | ■ [Add LoginPartial View](#Add-LoginPartial-View)||
-| ■ [Setup Additional Fields](#Setup-Additional-Fields)|**Important** set the `options.SignIn.RequireConfirmedAccount = false ` if you don't want to confirm your login with email|
+| ■ [Setup Additional Fields](#Setup-Additional-Fields)||
 | ■ [Prevent the Unauthorize Login](#Prevent-Unauthorize-Login)||
 | ■ [Update Database](#Update-Database)|Create Database and Table|
 
@@ -279,8 +279,6 @@ public class ApplicationUser : IdentityUser
     }
 ```
 
-
-
 [home](#home) 
 
 9. Add these additional fiels in the `Register.cshtml.cs` as well
@@ -358,13 +356,21 @@ namespace TaskManagement.Controllers
 ```
 [home](#home) 
 ### Update-Database
-- Finally you need to `Add-Migration` and `Update-Database` to create the database and tables
+- Finally you need to `Add-Migration` 
 ```
-PM> Add-Migration "Initial-Create"
+PM> Add-Migration "Initial-Create" this will create all the relevant information for your database schema
 ```
+- `Update-Database` to create the database and tables by sending the information in the migration folder to the PostgreSQL Database
 ```
 PM> Update-Database
 ```
+- after `Update-Database` you will find the database that you set in ConnectionStrings
+  ```json
+      "ConnectionStrings": {
+          "AuthDbContextConnection": "Server=localhost;Port=5432;Database=limauth;User Id=ptr;Password=ptr"
+      }
+  ```
+  will appear in the pgAdmin
 
 
 
