@@ -50,8 +50,6 @@
 7. Install SqlLocalDb at 
    https://microsoft-sql-server-express-localdb.software.informer.com/download/
 
-8. Change Identity in DefaultAppPool to LocalSystem
-   - right click on the application folder in IIS Manager and select `Manage Application`
-   -    
+8. Change Identity in DefaultAppPool to LocalSystem (not recommended in the production)
 
 
