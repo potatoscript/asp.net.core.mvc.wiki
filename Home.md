@@ -6,6 +6,7 @@
 | [DbContext](https://github.com/potatoscript/asp.net.core.mvc/wiki/DbContext)| Connect to SqlDatabase|
 | [Deploy or Publish](https://github.com/potatoscript/asp.net.core.mvc/wiki/Deploy-Publish)| Deploy and Host ASP.NET CORE Application on IIS|
 | [Font Awesome](https://github.com/potatoscript/asp.net.core.mvc/wiki/Font-Awsome)|https://fontawesome.com/|
+| [Get data from appsettings.json](https://github.com/potatoscript/asp.net.core.mvc/wiki/Share-Appsettings.json)||
 | [List Data](https://github.com/potatoscript/asp.net.core.mvc/wiki/List-Data)| Create a List to display data from database|
 | [Login & Register Identity](https://github.com/potatoscript/asp.net.core.mvc/wiki/Login-Register)| Login and Registration Form with PostgreSQL|
 | [NpgSql Database](https://github.com/potatoscript/asp.net.mvc/wiki/Connect-Database)| Connect to NpgSQL Database|
