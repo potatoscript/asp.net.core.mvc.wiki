@@ -2,7 +2,8 @@
    - you can do it via using `@Url.Action("Read","Project")` to get the data from the controller as below
    ```cshtml
     <script>
-       //to get the project database data and pass to javascript to genearte the project table via ajax call
+       //to get the project database data and pass to javascript 
+       // to genearte the project table via ajax call
        function DataUrl() {
           return '@Url.Action("Read","Project")'
        }
