@@ -1,4 +1,4 @@
-1. In Javascript
+1. In Javascript - you can pass the parameter with `jQuery.param({});`
 ```javascript
    jQuery.ajax({
       type: "POST",
