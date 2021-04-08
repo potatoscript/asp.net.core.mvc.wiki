@@ -3,7 +3,7 @@
    /***if your app upload outside Default Web site***/
    var _url = "/";
    /***if your app upload under Default Web site***/
-   //var _url = "/myProject/";
+   //var _url = "/myProjectFolder/";
    
    jQuery.ajax({
       type: "POST",
