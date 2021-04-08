@@ -1,9 +1,9 @@
 ### home
 |||
 |---|---|
-| ■[Deploy](#Deploy) ||
-| ■[HTTP Error 403.14 - Forbidden](#HTTP-Error-403.14-Forbidden) ||
-| ■[](#) ||
+| ■ [Deploy](#Deploy) ||
+| ■ [HTTP Error 403.14 - Forbidden](#HTTP-Error-403.14-Forbidden) ||
+| ■ [](#) ||
 
 ### Deploy
 1. Open the Project Property under Debug set the Environment Variables to Product -> ASPNETCORE_ENVIRONMENT *Product*
