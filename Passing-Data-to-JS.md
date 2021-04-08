@@ -14,7 +14,7 @@
       /***if your app upload outside Default Web site***/
       var _url = "/";
       /***if your app upload under Default Web site***/
-      //var _url = "/tmsystem/";
+      //var _url = "/myProject/";
 
       jQuery.ajax({
         type: 'GET',
