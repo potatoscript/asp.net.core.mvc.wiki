@@ -19,7 +19,7 @@
 
 5. Share the permission of the folder in the server:
 
-   *Part A: Configuring your Application Pool* ""
+   *Part A: Configuring your Application Pool* <br>
     Suppose the Application Pool is named 'MyPool' Go to 'Advanced Settings' of the Application Pool from the IIS Manager ""
     (1) Scroll down to 'Identity'. Trying to edit the value will bring up a dialog box. Select 'Built-In account' and under it, select ""
        'ApplicationPoolIdentity'. ""
