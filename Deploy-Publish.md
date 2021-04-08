@@ -1,3 +1,11 @@
+### home
+|||
+|---|---|
+| ■[Deploy](#Deploy) ||
+| ■[](#) ||
+| ■[](#) ||
+
+### Deploy
 1. Open the Project Property under Debug set the Environment Variables to Product -> ASPNETCORE_ENVIRONMENT *Product*
 
 2. Publish setting : `Include Local database to your project Folder` 
@@ -18,7 +26,7 @@
     (2) A few lines below 'Identity', you should find 'Load User Profile'. This value should be set to 'True'.
 
    *Part B: Configuring your website* \
-    (1) Website Name: SiteName (just an example) \
+    (1) Website Name: SiteName (just an example) /
     (2) Physical Path: C:\Whatever (just an example) \
     (3) Connect as... : Application User (pass-through authentication) \
         (The above settings can be found in 'Basic Settings' of the site in the IIS Manager) \
