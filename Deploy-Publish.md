@@ -20,36 +20,36 @@
 5. Share the permission of the folder in the server:
 
    *Part A: Configuring your Application Pool* <br>
-    Suppose the Application Pool is named 'MyPool' Go to 'Advanced Settings' of the Application Pool from the IIS Manager ""
-    (1) Scroll down to 'Identity'. Trying to edit the value will bring up a dialog box. Select 'Built-In account' and under it, select ""
-       'ApplicationPoolIdentity'. ""
+    Suppose the Application Pool is named 'MyPool' Go to 'Advanced Settings' of the Application Pool from the IIS Manager <br>
+    (1) Scroll down to 'Identity'. Trying to edit the value will bring up a dialog box. Select 'Built-In account' and under it, select <br>
+       'ApplicationPoolIdentity'. <br>
     (2) A few lines below 'Identity', you should find 'Load User Profile'. This value should be set to 'True'.
 
-   *Part B: Configuring your website* ""
-    (1) Website Name: SiteName (just an example) ""
-    (2) Physical Path: C:\Whatever (just an example) ""
-    (3) Connect as... : Application User (pass-through authentication) ""
-        (The above settings can be found in 'Basic Settings' of the site in the IIS Manager) ""
-    (4) After configuring the basic settings, look for the 'Authentication' ""
-        configuration under 'IIS' in the main console of the site. Open it. ""
-        You should see an option for 'Anonymous Authentication'. ""
-        Make sure it is enabled. Then right click and 'Edit...' it. ""
+   *Part B: Configuring your website* <br>
+    (1) Website Name: SiteName (just an example) <br>
+    (2) Physical Path: C:\Whatever (just an example) <br>
+    (3) Connect as... : Application User (pass-through authentication) <br>
+        (The above settings can be found in 'Basic Settings' of the site in the IIS Manager) <br>
+    (4) After configuring the basic settings, look for the 'Authentication' <br>
+        configuration under 'IIS' in the main console of the site. Open it. <br>
+        You should see an option for 'Anonymous Authentication'. <br>
+        Make sure it is enabled. Then right click and 'Edit...' it. <br>
         Select 'Application Pool Identity'.
 
-    *Part C: Configuring your folder*""
-     The folder in question is C:\Whatever""
-     (1) Go to Properties - Sharing - Advanced Sharing - Permissions, and tick 'Share this folder'""
-     (2) In the same dialog box, you will find a button 'Permissions'. Click it.""
-     (3) A new dialog box will open. Click 'Add'.""
-     (4) A new dialog box 'Select Users or Groups' will open. /
-         Under 'From this location' make sure the name is the same as your local host computer. ""
-         Then, under 'Enter the object names', type 'IIS AppPool\MyPool' and click 'Check Names' and then 'Ok'""
-     (5) Give full sharing permissions for 'MyPool' user. Apply it and close the folder properties""
-     (6) Open folder properties again. This time, go to Security - Advanced - Permission, and click Add. ""
-         There will be an option 'Select a Principal' at the top, or some other option to choose a user. Click it.""
-     (7) The 'Select Users or Groups' dialog box will open again. Repeat step 4. ""
-     (8) Give all or as many permissions you need to the 'MyPool' user. ""
-         Check 'Replace all child object permissions..." and Apply and close. ""
+    *Part C: Configuring your folder* <br>
+     The folder in question is C:\Whatever <br>
+     (1) Go to Properties - Sharing - Advanced Sharing - Permissions, and tick 'Share this folder' <br>
+     (2) In the same dialog box, you will find a button 'Permissions'. Click it. <br>
+     (3) A new dialog box will open. Click 'Add'. <br>
+     (4) A new dialog box 'Select Users or Groups' will open. <br>
+         Under 'From this location' make sure the name is the same as your local host computer. <br>
+         Then, under 'Enter the object names', type 'IIS AppPool\MyPool' and click 'Check Names' and then 'Ok' <br>
+     (5) Give full sharing permissions for 'MyPool' user. Apply it and close the folder properties <br>
+     (6) Open folder properties again. This time, go to Security - Advanced - Permission, and click Add. <br>
+         There will be an option 'Select a Principal' at the top, or some other option to choose a user. Click it. <br>
+     (7) The 'Select Users or Groups' dialog box will open again. Repeat step 4.  <br>
+     (8) Give all or as many permissions you need to the 'MyPool' user. <br>
+         Check 'Replace all child object permissions..." and Apply and close. <br>
      You should now be able to use the browse the website
 
 6. Convert website folder to Application IIS Manager by right click on the folder in IIS Manager and
