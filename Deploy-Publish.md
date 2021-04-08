@@ -31,10 +31,10 @@
     (3) Connect as... : Application User (pass-through authentication) <br>
         (The above settings can be found in 'Basic Settings' of the site in the IIS Manager) <br>
     (4) After configuring the basic settings, look for the 'Authentication' <br>
-        configuration under 'IIS' in the main console of the site. Open it. <br>
-        You should see an option for 'Anonymous Authentication'. <br>
-        Make sure it is enabled. Then right click and 'Edit...' it. <br>
-        Select 'Application Pool Identity'.
+        - configuration under 'IIS' in the main console of the site. Open it. <br>
+        - You should see an option for 'Anonymous Authentication'. <br>
+        - Make sure it is enabled. Then right click and 'Edit...' it. <br>
+        - Select 'Application Pool Identity'.
 
     *Part C: Configuring your folder* <br>
      The folder in question is C:\Whatever <br>
@@ -42,15 +42,15 @@
      (2) In the same dialog box, you will find a button 'Permissions'. Click it. <br>
      (3) A new dialog box will open. Click 'Add'. <br>
      (4) A new dialog box 'Select Users or Groups' will open. <br>
-         Under 'From this location' make sure the name is the same as your local host computer. <br>
-         Then, under 'Enter the object names', type 'IIS AppPool\MyPool' and click 'Check Names' and then 'Ok' <br>
+         - Under 'From this location' make sure the name is the same as your local host computer. <br>
+         - Then, under 'Enter the object names', type 'IIS AppPool\MyPool' and click 'Check Names' and then 'Ok' <br>
      (5) Give full sharing permissions for 'MyPool' user. Apply it and close the folder properties <br>
      (6) Open folder properties again. This time, go to Security - Advanced - Permission, and click Add. <br>
-         There will be an option 'Select a Principal' at the top, or some other option to choose a user. Click it. <br>
+         - There will be an option 'Select a Principal' at the top, or some other option to choose a user. Click it. <br>
      (7) The 'Select Users or Groups' dialog box will open again. Repeat step 4.  <br>
      (8) Give all or as many permissions you need to the 'MyPool' user. <br>
-         Check 'Replace all child object permissions..." and Apply and close. <br>
-     You should now be able to use the browse the website
+         - Check 'Replace all child object permissions..." and Apply and close. <br>
+         - You should now be able to use the browse the website
 
 6. Convert website folder to Application IIS Manager by right click on the folder in IIS Manager and
    select `convert to application`
