@@ -11,9 +11,14 @@
    ```
   - and return the value to javascript or you can direct wirte `'/PROJECT/READ'` at the url 
    ```javascript
+      /***if your app upload outside Default Web site***/
+      var _url = "/";
+      /***if your app upload under Default Web site***/
+      //var _url = "/tmsystem/";
+
       jQuery.ajax({
         type: 'GET',
-        url: DataUrl(),
+        url: url+"PROJECT/READ",  /// or DataUrl(),
         success: function (result) {
             for (var j = 0; j < result.length; j++) {
                 t += "<tr>";
