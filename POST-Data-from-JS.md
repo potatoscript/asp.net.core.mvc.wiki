@@ -1,8 +1,13 @@
 1. In Javascript - you can pass the parameter with `jQuery.param({});`
 ```javascript
+   /***if your app upload outside Default Web site***/
+   var _url = "/";
+   /***if your app upload under Default Web site***/
+   //var _url = "/myProject/";
+   
    jQuery.ajax({
       type: "POST",
-      url: '/PROJECT/AddProcess',
+      url: url+'PROJECT/AddProcess',
       data: jQuery.param({
                       id: parseInt(table.rows[ri].cells[5].innerText),
                     date: table.rows[1].cells[ci].innerText,
