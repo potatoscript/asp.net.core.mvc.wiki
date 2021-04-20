@@ -3,6 +3,7 @@
 |---|---|
 | ■ [TempData](#TempData)||
 | ■ [ViewBag](#ViewBag)||
+| ■ [ViewData](#ViewData)||
 
 
 [home](#home)
@@ -126,6 +127,40 @@ public IActionResult Detail(int? id)
 ```cshtml
 <input id="td_tms_id" value="@ViewBag.id" />
 ```
+
+
+[home](#home)
+### ViewData
+- Dictionary of weakly typedd objects
+- Use string keys to store and retrieve data
+```c#
+public ViewReult Details()
+{
+   Employee model = _employeeRepository.GetEmployee(1);
+   ViewData["Employee"] = model;
+   ViewData["PageTitle"] = "Employee Details";
+   return View();
+}
+```
+- Details.cshtml
+```cshtml
+<h3>@ViewData["PageTitle"]</h3>
+@{
+    var employee = ViewData["Employee"] as EmployeeManagement.Models.Employee; // we need to cast the type of the data if it is not string
+}
+<div>
+ Name : @employee.Email
+</div>
+```
+
+
+
+
+
+
+
+
+
 
 
 
