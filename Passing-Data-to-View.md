@@ -1,3 +1,29 @@
+### home
+|---|---|
+| ■ [TempData](#TempData)||
+| ■ [ViewBag](#ViewBag)||
+
+[home](#home)
+### ViewBag
+- js
+```js
+window.location.href = "Project/Detail?id="+table.rows[ri].cells[5].innerText;
+```
+- Controller
+```c#
+public IActionResult Detail(int? id)
+{
+   ViewBag.id = id;
+   return View();
+}
+```
+- View
+```cshtml
+<input id="td_tms_id" value="@ViewBag.id" />
+```
+
+[home](#home)
+### TempData
 1. Set the `TempData[]` in the Controller
 ```c#
    public IActionResult Edit(int? Id)
