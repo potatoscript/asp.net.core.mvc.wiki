@@ -6,6 +6,7 @@
 | [DbContext](https://github.com/potatoscript/asp.net.core.mvc/wiki/DbContext)| Connect to SqlDatabase|
 | [Deploy or Publish and Error Handler](https://github.com/potatoscript/asp.net.core.mvc/wiki/Deploy-Publish)| Deploy and Host ASP.NET CORE Application on IIS|
 | [Font Awesome](https://github.com/potatoscript/asp.net.core.mvc/wiki/Font-Awsome)|https://fontawesome.com/|
+| [Get current user Identity](https://github.com/potatoscript/asp.net.core.mvc/wiki/Get-Current-User-Identity)||
 | [Get data from appsettings.json](https://github.com/potatoscript/asp.net.core.mvc/wiki/Share-Appsettings.json)||
 | [GET data to Javascript](https://github.com/potatoscript/asp.net.core.mvc/wiki/Passing-Data-to-JS)| $.AJAX GET|
 | [List Data](https://github.com/potatoscript/asp.net.core.mvc/wiki/List-Data)| Create a List to display data from database|
