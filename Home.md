@@ -17,5 +17,6 @@
 | [Passing data to View](https://github.com/potatoscript/asp.net.core.mvc/wiki/Passing-Data-to-View)| Select table get Id and display the relevant data to the View|
 | [POST data from Javascript to Controller](https://github.com/potatoscript/asp.net.core.mvc/wiki/POST-Data-from-JS)| $.AJAX POST|
 | [Popup Input Window](https://github.com/potatoscript/asp.net.core.mvc/wiki/Popup-Input-Window)| Show the other View in popup window|
+| [RedirectToAction](https://github.com/potatoscript/asp.net.core.mvc/wiki/RedirectToAction)| go to other view|
 | [Validation](https://github.com/potatoscript/asp.net.mvc/wiki/Validation)| Check the input text value |
 
