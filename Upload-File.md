@@ -1,3 +1,4 @@
+- Click a Upload button
 ```xml
 <a style="height:25px;width:25px" onclick="showInPopup('@Url.Action("Upload", "Shared", null, Context.Request.Scheme)','Upload');"  
   class="btn btn-light">
