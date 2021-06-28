@@ -18,5 +18,6 @@
 | [POST data from Javascript to Controller](https://github.com/potatoscript/asp.net.core.mvc/wiki/POST-Data-from-JS)| $.AJAX POST|
 | [Popup Input Window](https://github.com/potatoscript/asp.net.core.mvc/wiki/Popup-Input-Window)| Show the other View in popup window|
 | [RedirectToAction](https://github.com/potatoscript/asp.net.core.mvc/wiki/RedirectToAction)| go to other view|
+| [Upload File](https://github.com/potatoscript/asp.net.core.mvc/wiki/Upload-File)| |
 | [Validation](https://github.com/potatoscript/asp.net.mvc/wiki/Validation)| Check the input text value |
 
