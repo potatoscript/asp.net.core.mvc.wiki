@@ -1,3 +1,11 @@
+### home
+|||
+|---|---|
+| ■ [Upload File](#Upload-File) ||
+| ■ [Download File](#Download File) ||
+
+[home](#home)
+### Upload-File
 - Click a Upload button
 ```xml
 <a style="height:25px;width:25px" onclick="showInPopup('@Url.Action("Upload", "Shared", null, Context.Request.Scheme)','Upload');"  
@@ -54,3 +62,49 @@ namespace TaskManagement.Models
      return View();
   }
 ```
+
+[home](#home)
+### Download-File
+```cshtml
+ @{
+            List<String> data = (List<String>)ViewData["File"];
+            <h3 class="text-info pl-3">Download Documents :</h3>
+            <div id="div_file">
+                <table class="table_document">
+
+                    @for (int i = 0; i < data.Count; i++)
+                    {
+                        <tr><td>@Html.ActionLink(data[i],"Download", 
+                               new { fileName = data[i]})</td></tr>
+                    }
+                </table>
+            </div>
+
+        }
+```
+
+```c#
+public IActionResult Download(String fileName)
+        {
+            //Build the File Path
+            String ReadPath = Path.Combine(Directory.GetCurrentDirectory(), 
+                "wwwroot/doc", fileName);
+
+            //Read the File data into Byte Array
+            byte[] bytes = System.IO.File.ReadAllBytes(ReadPath);
+
+            //Send the File to Download
+            return File(bytes, "application/octet-stream", fileName);
+
+        }
+```
+
+
+
+
+
+
+
+
+
+
