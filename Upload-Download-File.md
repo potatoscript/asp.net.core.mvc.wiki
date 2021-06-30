@@ -2,7 +2,7 @@
 |||
 |---|---|
 | ■ [Upload File](#Upload-File) ||
-| ■ [Download File](#Download File) ||
+| ■ [Download File](#Download-File) ||
 
 [home](#home)
 ### Upload-File
@@ -67,36 +67,31 @@ namespace TaskManagement.Models
 ### Download-File
 ```cshtml
  @{
-            List<String> data = (List<String>)ViewData["File"];
-            <h3 class="text-info pl-3">Download Documents :</h3>
-            <div id="div_file">
-                <table class="table_document">
-
-                    @for (int i = 0; i < data.Count; i++)
-                    {
-                        <tr><td>@Html.ActionLink(data[i],"Download", 
-                               new { fileName = data[i]})</td></tr>
-                    }
-                </table>
-            </div>
-
-        }
+    List<String> data = (List<String>)ViewData["File"];
+    <h3 class="text-info pl-3">Download Documents :</h3>
+    <div id="div_file">
+      <table class="table_document">
+         @for (int i = 0; i < data.Count; i++)
+         {
+           <tr><td>@Html.ActionLink(data[i],"Download", new { fileName = data[i]})</td></tr>
+         }
+       </table>
+    </div>
+  }
 ```
 
 ```c#
-public IActionResult Download(String fileName)
-        {
-            //Build the File Path
-            String ReadPath = Path.Combine(Directory.GetCurrentDirectory(), 
-                "wwwroot/doc", fileName);
+  public IActionResult Download(String fileName)
+ {
+     //Build the File Path
+     String ReadPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/doc", fileName);
 
-            //Read the File data into Byte Array
-            byte[] bytes = System.IO.File.ReadAllBytes(ReadPath);
+    //Read the File data into Byte Array
+    byte[] bytes = System.IO.File.ReadAllBytes(ReadPath);
 
-            //Send the File to Download
-            return File(bytes, "application/octet-stream", fileName);
-
-        }
+    //Send the File to Download
+    return File(bytes, "application/octet-stream", fileName);
+ }
 ```
 
 
