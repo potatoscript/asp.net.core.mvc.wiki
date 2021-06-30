@@ -4,7 +4,8 @@
 |---|---|
 | ■ [Get Method](#Get-Method)|Ajax Http GET to display the Create View in a model|
 | ■ [Post Method](#Post-Method)|Ajax Http Post to post data to database and check the validation and update the database data|
-| ■ [Partial view](#Partial-View)| `@await Html.PartialAsync("_List", Model);`
+| ■ [Partial view](#Partial-View)| `@await Html.PartialAsync("_List", Model);`|
+| ■ [Update View onSubmit](#Update-View-onSubmit)| After submit the view will get updated without hide |
 
 [home](#home)
 ### Get-Method
@@ -325,8 +326,91 @@ function jQueryAjaxPost(form) {
 </div>
 ```
 [home](#home)
+### Update-View-onSubmit
+```cshtml
+<form id="myForm" method="post" asp-action="Upload" onsubmit="return jQueryAjaxPostUpload(this);">
 
+    <div class="form-group" row>
+        <h3 class="text-info pl-3">Upload Documents :</h3>
+        <input style="display:none" name="taskname" value=@ViewBag.taskname />
+    </div>
 
+    <input asp-for="MyFile" />
+    <input type="submit" />
+</form>
+```
+```c#
+[Authorize]
+        public IActionResult Upload(String taskname)
+        {
+            // must replace the blank to something 
+            string name = taskname.Replace(" ", "_");
+            ViewBag.taskname = name;
+
+            UploadModel model = new UploadModel();
+            Constant d = new Constant();
+            string sql = "SELECT " + d.doc + " FROM " + d.tableDoc;
+            sql += " WHERE " + d.taskname + " = '" +  name + "' ";
+            sql += " ORDER BY " + d.doc + " ";
+
+            Database db = new Database(sql, _server);
+
+            if (db.data.HasRows)
+            {
+                while (db.data.Read())
+                {
+                   model.ListFile.Add(db.data[0].ToString().Trim());
+                }
+            }
+            db.Close();
+
+            ViewData["File"] = model.ListFile;
+
+            return View(new UploadModel());
+        }
+
+        [HttpPost]
+        public IActionResult Upload( String taskname, UploadModel model)
+        {
+           String SavePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/doc", taskname + "_" + model.MyFile.FileName);
+           using (var stream = new FileStream(SavePath, FileMode.Create))
+           {
+              model.MyFile.CopyTo(stream);
+           }
+           return Json(new { isValid = true });
+        }
+```
+```javascript
+function jQueryAjaxPostUpload(form) {
+    try {
+        jQuery.ajax({
+            type: "POST",
+            url: form.action,
+            data: new FormData(form),
+            contentType: false,
+            processData: false,
+            success: function (res) {
+                if (res.isValid) {
+                    ////// this will review the popup window with updated data list
+                    showInPopup(urlx,'Upload & Download Document');
+                } else {
+                    alert("Exiting File");
+                    jQuery("#form-modal .modal-body").html(res.html);
+                }
+
+            },
+            error: function (err) {
+                console.log(err);
+            }
+        })
+    } catch (e) {
+        console.log(e);
+    }
+    // to prevent default form submit event
+    return false;
+}
+
+```
 
 
 
