@@ -329,14 +329,25 @@ function jQueryAjaxPost(form) {
 ### Update-View-onSubmit
 ```cshtml
 <form id="myForm" method="post" asp-action="Upload" onsubmit="return jQueryAjaxPostUpload(this);">
-
+    <input style="display:none" name="taskname" value=@ViewBag.taskname />
     <div class="form-group" row>
         <h3 class="text-info pl-3">Upload Documents :</h3>
         <input style="display:none" name="taskname" value=@ViewBag.taskname />
     </div>
-
     <input asp-for="MyFile" />
     <input type="submit" />
+</form>
+
+// you can put multiple <form> in one html page
+// the asp-route or name item must inside the <form> tab
+
+<form id="myForm" method="post"
+   asp-action="DeleteFile"
+   asp-route-confirm="true"
+   onsubmit="return jQueryAjaxPostUpload(this);">
+   <input style="display:none" asp-for="doc" value="@data[i]" />
+   <input style="display:none" name="taskname" value=@ViewBag.taskname />
+   <input type="submit" onclick="return confirm('Delete it?');" />
 </form>
 ```
 ```c#
@@ -378,6 +389,37 @@ function jQueryAjaxPost(form) {
               model.MyFile.CopyTo(stream);
            }
            return Json(new { isValid = true });
+        }
+
+[HttpPost]
+        public IActionResult DeleteFile(
+            bool confirm,
+            String taskname,
+            String doc
+        )
+        {
+           if (ModelState.IsValid && confirm == true)
+           {
+                //Build the File Path
+                String ReadPath = Path.Combine(Directory.GetCurrentDirectory(),
+                    "wwwroot/doc", taskname+"_"+doc);
+
+                //Delete the file
+                if (System.IO.File.Exists(ReadPath))
+                {
+                    System.IO.File.Delete(ReadPath);
+
+                    Constant d = new Constant();
+                    string sql = "DELETE FROM " + d.tableDoc;
+                    sql += " WHERE " + d.taskname + "= '" + taskname + "' ";
+                    sql += " AND " + d.doc + "= '" + doc + "' ";
+                    Database db = new Database(sql, _server);
+                    db.Close();
+
+                    return Json(new { isValid = true });
+                }
+            }
+            return Json(new { isValid = false });
         }
 ```
 ```javascript
