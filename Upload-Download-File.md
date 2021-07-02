@@ -85,19 +85,29 @@ namespace TaskManagement.Models
 ```
 
 ```c#
-  public IActionResult Download(String fileName)
- {
-     //Build the File Path
-     //String ReadPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/doc", fileName);
-     var uploads = Path.Combine(hostingEnvironment.WebRootPath,"doc");
-     String ReadPath = Path.Combine(uploads, taskname + "_" + model.MyFile.FileName);
+[HttpGet("download")]
+        public IActionResult Download(String fileName)
+        {
+            //Build the File Path
+            //String ReadPath = Path.Combine(Directory.GetCurrentDirectory(),  "doc", fileName);
+            
+            String ReadPath = Path.Combine(myPath, fileName);
 
-    //Read the File data into Byte Array
-    byte[] bytes = System.IO.File.ReadAllBytes(ReadPath);
+            /*
+            //Read the File data into Byte Array
+            byte[] bytes = System.IO.File.ReadAllBytes(ReadPath);
 
-    //Send the File to Download
-    return File(bytes, "application/octet-stream", fileName);
- }
+            //Send the File to Download
+            return File(bytes, "application/octet-stream", fileName);
+            */
+
+            var net = new System.Net.WebClient();
+            var data = net.DownloadData(ReadPath);
+            var content = new System.IO.MemoryStream(data);
+
+            return File(content, "application/octet-stream", fileName);
+
+        }
 ```
 
 
