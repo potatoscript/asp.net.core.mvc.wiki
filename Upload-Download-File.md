@@ -54,7 +54,9 @@ namespace TaskManagement.Models
   public IActionResult Upload(UploadModel model)
   {
       var file = model.MyFile;
-      String SavePath = Path.Combine(Directory.GetCurrentDirectory(),"wwwroot/doc",model.MyFile.FileName);
+      //String SavePath = Path.Combine(Directory.GetCurrentDirectory(),"wwwroot/doc",model.MyFile.FileName);
+      var uploads = Path.Combine(hostingEnvironment.WebRootPath,"doc");
+      String SavePath = Path.Combine(uploads, taskname + "_" + model.MyFile.FileName);
 
       using(var stream = new FileStream(SavePath, FileMode.Create))
       {
@@ -86,7 +88,9 @@ namespace TaskManagement.Models
   public IActionResult Download(String fileName)
  {
      //Build the File Path
-     String ReadPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/doc", fileName);
+     //String ReadPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/doc", fileName);
+     var uploads = Path.Combine(hostingEnvironment.WebRootPath,"doc");
+     String ReadPath = Path.Combine(uploads, taskname + "_" + model.MyFile.FileName);
 
     //Read the File data into Byte Array
     byte[] bytes = System.IO.File.ReadAllBytes(ReadPath);
