@@ -4,6 +4,8 @@
 | ■ [Upload File](#Upload-File) ||
 | ■ [Download File](#Download-File) ||
 
+#You have to SHARE your upload folder in the server to let your file upload to server
+
 [home](#home)
 ### Upload-File
 - Click a Upload button
