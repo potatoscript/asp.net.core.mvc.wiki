@@ -50,18 +50,43 @@ namespace TaskManagement.Models
 ```
 - Controller again for the Http Post after click on the submit button
 ```c#
+
+        private readonly IHostingEnvironment hostingEnvironment;
+
+        private String myPath;
+
+        public UploadController(
+            IConfiguration configuration, 
+            IJSRuntime js,
+            IHostingEnvironment environment)
+        {
+            _server = configuration;
+            this.js = js;
+            hostingEnvironment = environment;
+
+            myPath = Path.Combine(hostingEnvironment.WebRootPath, "../../tms_doc");
+
+        }
+
 [HttpPost]
   public IActionResult Upload(UploadModel model)
   {
-      var file = model.MyFile;
+      //var file = model.MyFile;
       //String SavePath = Path.Combine(Directory.GetCurrentDirectory(),"wwwroot/doc",model.MyFile.FileName);
-      var uploads = Path.Combine(hostingEnvironment.WebRootPath,"doc");
-      String SavePath = Path.Combine(uploads, taskname + "_" + model.MyFile.FileName);
+
+      //var uploads = Path.Combine(hostingEnvironment.WebRootPath,"doc");
+      //String SavePath = Path.Combine(uploads, taskname + "_" + model.MyFile.FileName);
+
+      String SavePath = Path.Combine(myPath, taskname + "_" + model.MyFile.FileName);
 
       using(var stream = new FileStream(SavePath, FileMode.Create))
       {
          model.MyFile.CopyTo(stream);
       }
+     
+      
+      //you have to close the stream otherwise you will get the file in use error in download process
+      stream.Close();
 
      return View();
   }
