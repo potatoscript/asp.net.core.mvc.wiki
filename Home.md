@@ -2,6 +2,7 @@
 | Title    | Remark  |
 | --------------| -----|
 | [Basic](https://github.com/potatoscript/asp.net.core.mvc/wiki/Basic)| Introduction to Core MVC concept|
+| [Calling Method from View](https://github.com/potatoscript/asp.net.core.mvc/wiki/Call-Method-View)| |
 | [Chart](https://github.com/potatoscript/asp.net.core.mvc/wiki/Chart)| |
 | [Create new Data](https://github.com/potatoscript/asp.net.core.mvc/wiki/Create-Data)| Insert data into Database and display it in the View|
 | [DbContext](https://github.com/potatoscript/asp.net.core.mvc/wiki/DbContext)| Connect to SqlDatabase|
