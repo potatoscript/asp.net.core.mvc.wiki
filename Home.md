@@ -23,3 +23,22 @@
 | [Upload & Download File](https://github.com/potatoscript/asp.net.core.mvc/wiki/Upload-Download-File)| |
 | [Validation](https://github.com/potatoscript/asp.net.mvc/wiki/Validation)| Check the input text value |
 
+
+1. Cannot use a lambda expression as an argument to a dynamically dispatched operation <br>
+   without first casting it to a delegate or expression tree type.<br>
+   - solution:
+  ```cshtml
+@model dynamic
+@using System.Collections.Generic
+@{
+    var XLabels = Newtonsoft.Json.JsonConvert.SerializeObject(
+        ((IEnumerable<dynamic>)Model.BarChart).Select(x => x.pic).ToList());
+    var YLabels = Newtonsoft.Json.JsonConvert.SerializeObject(
+        ((IEnumerable<dynamic>)Model.BarChart).Select(x => x.status).ToList());
+    var YLabels_Done = Newtonsoft.Json.JsonConvert.SerializeObject(
+        ((IEnumerable<dynamic>)Model.BarChart).Select(x => x.status_done).ToList());
+
+    ViewData["Title"] = "PTRSystem";
+}
+  ```
+
