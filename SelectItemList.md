@@ -1,3 +1,7 @@
+```cshtml
+@model.DataModel
+<select class="form-control" asp-for="thismonth"  asp-items="ViewBag.Months"></select>
+```
 ```c#
 public class DataModel
 {
