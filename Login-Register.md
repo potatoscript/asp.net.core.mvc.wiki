@@ -24,7 +24,9 @@
             services.AddRazorPages(); // add this line
         }
      ```
-     - under `Configure`
+     - under `Configure`<br>
+        - add 'app.UseAuthentication();'<br>
+        - add 'endpoints.MapRazorPages();' this it important otherwise cannot find the link
      ```c#
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
@@ -43,14 +45,15 @@
 
             app.UseRouting();
 
-            app.UseAuthentication();
-            app.UseAuthorization(); //add this line
+            app.UseAuthentication();//add this line
+            app.UseAuthorization(); 
 
             app.UseEndpoints(endpoints =>
             {
                 endpoints.MapControllerRoute(
                     name: "default",
                     pattern: "{controller=Home}/{action=Index}/{id?}");
+
                 endpoints.MapRazorPages(); //add this line 
             });
         }
@@ -71,6 +74,9 @@
 ```
 - Remove the `Micorosoft.EntityFrameworkCore.SqlServer` from the Packages under Dependencies
 - Add the PostgreSQL packages: 
+  - `Microsoft.EntityFrameWorkCore.Tools(5.0.4)` Must version 5 and above
+  - `Microsoft.AspNetCore.Identity.UI` Must remain at version 3.1
+  - Install 'Npgsql.EntityFrameworkCore.PostgreSQL(5.0.1)'
   - right click on the project in the solution explorer
   - click on Manage NuGet Packages...
   - Navigate to the Browse menu and search for `Npgsql.EntityFrameWorkCore.PostgreSQL` and install it.
