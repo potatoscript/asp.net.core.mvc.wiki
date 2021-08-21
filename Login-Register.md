@@ -103,7 +103,7 @@
    - right click on `Pages` -> Add -> New Item -> Select Razor Layout and name it as `_AuthLayout.cshtml`
    - And input the following content inside it
    - ***you must use ~ *** in the link address
-   ```cshtml
+```cshtml
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
@@ -147,7 +147,7 @@
         })
     </script>
 }
-   ```
+```
 
 [home](#home) 
 
