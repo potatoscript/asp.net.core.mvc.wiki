@@ -3,6 +3,8 @@
 |||
 |---|---|
 | ■ [Basic](#Basic)||
+| ■ [Adding data via the DbContext](#Adding-data-via-the-DbContext)||
+| ■ [Delete data via the DbContext](#Delete-data-via-the-DbContext)||
 | ■ [Modifying data via the DbContext](#Modifying-data-via-the-DbContext)||
 
 [home](#Home)
@@ -111,6 +113,29 @@ namespace TaskManagement.Migrations
 7. Type `update-database` in the `package manager console` to push this migration to the database
 ``` 
 PM> update-database
+```
+
+[home](#Home)
+# Adding-data-via-the-DbContext
+```c#
+ProductSpec productspec = new ProductSpec();
+productspec.ProductCode = "abc";
+_context.ProductSpecs.Add(productspec);
+_context.SaveChanges();
+```
+```c#
+_context.ProductSpecs.Add(new ProductSpec { 
+   ProductCode = "I love u"
+});
+_context.SaveChanges();
+```
+
+[home](#Home)
+# Delete-data-via-the-DbContext
+```c#
+ProductSpec productSpec = _context.ProductSpecs.First(a => a.ProductSpecId == 2);
+_context.ProductSpecs.Remove(productspec);
+_context.SaveChanges();
 ```
 
 [home](#Home)
