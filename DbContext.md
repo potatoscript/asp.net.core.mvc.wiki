@@ -1,3 +1,20 @@
+### Home
+
+|||
+|---|---|
+| ■ [Basic](#Basic)||
+| ■ [Modifying data via the DbContext](#Modifying-data-via-the-DbContext)||
+
+[home](#Home)
+### Basic
+DbContext is a combination of the Unit Of Work and Repository patterns such that it can be used to query<br>
+from a database and group together changes that will then be written back to the store as a unit.<br>
+DbContext is conceptually similiar to ObjectContext.<br>
+
+DbContext is an important class in Entity Framework API. <br>
+It is a bridge between your domain or entity classes and the database.<br>
+
+
 1. Create a Model called Project inside the `Models` folder
 ```c#
 namespace TaskManagement.Models
@@ -95,6 +112,24 @@ namespace TaskManagement.Migrations
 ``` 
 PM> update-database
 ```
+
+[home](#Home)
+# Modifying-data-via-the-DbContext
+```c#
+ProductSpec productSpec = _context.ProductSpecs.First(a => a.ProductSpecId == 2);
+productSpec.ProductCode = "yyy";
+_context.SaveChanges();
+
+return _context.ProductSpecs.ToList();
+```
+
+
+
+
+
+
+
+
 
 
 
