@@ -6,6 +6,7 @@
 | ■ [Adding data via the DbContext](#Adding-data-via-the-DbContext)||
 | ■ [Delete data via the DbContext](#Delete-data-via-the-DbContext)||
 | ■ [Modifying data via the DbContext](#Modifying-data-via-the-DbContext)||
+| ■ [EF Migration show Empty Up() Down() methods](#EF-migration-show-empty-Up-Down-methods)||
 
 [home](#Home)
 ### Basic
@@ -147,8 +148,11 @@ _context.SaveChanges();
 
 return _context.ProductSpecs.ToList();
 ```
-
-
+[home](#Home)
+#EF-migration-show-empty-Up-Down-methods
+-While rolling back an existing EF Core Data Context back to empty.<br>
+ to solve this problem remove the `ApplicationDbContextModelSnapshot`<br>
+ that accompanied the migrations.
 
 
 
