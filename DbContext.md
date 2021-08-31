@@ -149,7 +149,7 @@ _context.SaveChanges();
 return _context.ProductSpecs.ToList();
 ```
 [home](#Home)
-#EF-migration-show-empty-Up-Down-methods
+# EF-migration-show-empty-Up-Down-methods
 -While rolling back an existing EF Core Data Context back to empty.<br>
  to solve this problem remove the `ApplicationDbContextModelSnapshot`<br>
  that accompanied the migrations.
