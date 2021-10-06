@@ -20,6 +20,7 @@
 | [POST data from Javascript to Controller](https://github.com/potatoscript/asp.net.core.mvc/wiki/POST-Data-from-JS)| $.AJAX POST|
 | [Popup Input Window](https://github.com/potatoscript/asp.net.core.mvc/wiki/Popup-Input-Window)| Show the other View in popup window|
 | [RedirectToAction](https://github.com/potatoscript/asp.net.core.mvc/wiki/RedirectToAction)| go to other view|
+| [Return](https://github.com/potatoscript/asp.net.mvc/wiki/Return)| Return to other view after http post or get |
 | [SelectItemList](https://github.com/potatoscript/asp.net.core.mvc/wiki/SelectItemList)| how to set default value|
 | [Upload & Download File](https://github.com/potatoscript/asp.net.core.mvc/wiki/Upload-Download-File)| |
 | [Validation](https://github.com/potatoscript/asp.net.mvc/wiki/Validation)| Check the input text value |
