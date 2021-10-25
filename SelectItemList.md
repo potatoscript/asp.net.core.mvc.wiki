@@ -31,6 +31,35 @@ private List<DataModel> GetMonths()
    };
 }
 ```
+- Get Data from database
+```c#
+Rubber listRubber = new Rubber();
+            List<Rubber> rubber = new List<Rubber>();
 
+            HttpClient r = _api.Initial();
+            HttpResponseMessage res = await r.GetAsync("api/rubber/get-all-rubbers");
+            if (res.IsSuccessStatusCode)
+            {
+                var result = res.Content.ReadAsStringAsync().Result;
+                rubber = JsonConvert.DeserializeObject<List<Rubber>>(result);
+                listRubber.data.Clear();
+                foreach (var o in rubber)
+                {
+                    listRubber.data.Add(new Rubber
+                    {
+                        material_name = o.material_name
+                    });
+                }
+            }
+
+            List<Rubber> rubberModel = listRubber.data.ToList();
+
+            ViewBag.Rubber = rubber.Select(x => new SelectListItem()
+            {
+                Text = x.material_name,
+                Value = x.material_name
+
+            }).ToList();
+```
 
 
