@@ -24,7 +24,7 @@
 | [SelectItemList](https://github.com/potatoscript/asp.net.core.mvc/wiki/SelectItemList)| how to set default value|
 | [Upload & Download File](https://github.com/potatoscript/asp.net.core.mvc/wiki/Upload-Download-File)| |
 | [Validation](https://github.com/potatoscript/asp.net.mvc/wiki/Validation)| Check the input text value |
-
+| [Web.config file](https://github.com/potatoscript/asp.net.core.mvc/wiki/Web-config-file)| Create Web config to set maxQueryString |
 
 1. Cannot use a lambda expression as an argument to a dynamically dispatched operation <br>
    without first casting it to a delegate or expression tree type.<br>
