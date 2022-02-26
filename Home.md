@@ -20,7 +20,7 @@
 | [POST data from Javascript to Controller](https://github.com/potatoscript/asp.net.core.mvc/wiki/POST-Data-from-JS)| $.AJAX POST|
 | [Popup Input Window](https://github.com/potatoscript/asp.net.core.mvc/wiki/Popup-Input-Window)| Show the other View in popup window|
 | [RedirectToAction](https://github.com/potatoscript/asp.net.core.mvc/wiki/RedirectToAction)| go to other view|
-| [Reload Index](https://github.com/potatoscript/asp.net.core.mvc/wiki/Reload-Index)| Reload Index with JavaScript|
+| [Reload Index with parameter](https://github.com/potatoscript/asp.net.core.mvc/wiki/Reload-Index)| Reload Index from Javascript|
 | [Return](https://github.com/potatoscript/asp.net.mvc/wiki/Return)| Return to other view after http post or get |
 | [SelectItemList](https://github.com/potatoscript/asp.net.core.mvc/wiki/SelectItemList)| how to set default value|
 | [Upload & Download File](https://github.com/potatoscript/asp.net.core.mvc/wiki/Upload-Download-File)| |
