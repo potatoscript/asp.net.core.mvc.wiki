@@ -1,11 +1,11 @@
--site.js
+- site.js
 ```javascript
 jQuery("#btn_searchcode").click(function () {
         window.location.href = _url + "Home/Index?" +
             "search_code=" + document.getElementById("search_code").value;
     });
 ```
--HomeController.cs
+- HomeController.cs
 ```c#
 public async Task<IActionResult> Index(string? search_code)
 {
@@ -41,7 +41,7 @@ public async Task<IActionResult> Index(string? search_code)
             return View();
 }
 ```
--Index.cshtml
+- Index.cshtml
 ```html
 foreach (var i in (List<Cost>)ViewData["data"])
 {
