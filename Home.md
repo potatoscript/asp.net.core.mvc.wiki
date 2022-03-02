@@ -44,4 +44,6 @@
     ViewData["Title"] = "PTRSystem";
 }
   ```
-
+2. 500 Internal Server Errors mean something wrong in the database query
+  - Id overlapped
+  - data type incorrect etc...
