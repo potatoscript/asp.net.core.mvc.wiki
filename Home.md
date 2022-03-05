@@ -16,6 +16,7 @@
 | [Login & Register Identity](https://github.com/potatoscript/asp.net.core.mvc/wiki/Login-Register)| Login and Registration Form with PostgreSQL|
 | [NpgSql Database](https://github.com/potatoscript/asp.net.mvc/wiki/Connect-Database)| Connect to NpgSQL Database|
 | [Pagination](https://github.com/potatoscript/asp.net.core.mvc/wiki/Pagination)| (pageSize * pageNumber)-pageSize|
+| [Pagination2](https://github.com/potatoscript/asp.net.core.mvc/wiki/Pagination2)| page number and next group|
 | [Passing data to View](https://github.com/potatoscript/asp.net.core.mvc/wiki/Passing-Data-to-View)| Select table get Id and display the relevant data to the View|
 | [POST data from Javascript to Controller](https://github.com/potatoscript/asp.net.core.mvc/wiki/POST-Data-from-JS)| $.AJAX POST|
 | [Popup Input Window](https://github.com/potatoscript/asp.net.core.mvc/wiki/Popup-Input-Window)| Show the other View in popup window|
