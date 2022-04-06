@@ -24,6 +24,7 @@
 | [Reload Index with parameter](https://github.com/potatoscript/asp.net.core.mvc/wiki/Reload-Index)| Reload Index from Javascript|
 | [Return](https://github.com/potatoscript/asp.net.mvc/wiki/Return)| Return to other view after http post or get |
 | [SelectItemList](https://github.com/potatoscript/asp.net.core.mvc/wiki/SelectItemList)| how to set default value|
+| [Search Content](https://github.com/potatoscript/asp.net.core.mvc/wiki/Search-Content)| how to filter list content by search key|
 | [Upload & Download File](https://github.com/potatoscript/asp.net.core.mvc/wiki/Upload-Download-File)| |
 | [Validation](https://github.com/potatoscript/asp.net.mvc/wiki/Validation)| Check the input text value |
 | [Web.config file](https://github.com/potatoscript/asp.net.core.mvc/wiki/Web-config-file)| Create Web config to set maxQueryString |
