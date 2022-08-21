@@ -80,8 +80,14 @@ private static NpgsqlConnection InitializeConnnection()
 {
    string connString = 
      "Server =" + Environment.GetEnvironmentVariable("PSQL_HOST_NAME") + ";" +
-
-
+     "Username =" + Environment.GetEnvironmentVariable("PSQL_USER_NAME") + ";" +
+     "Database =" + Environment.GetEnvironmentVariable("PSQL_DB_NAME") + ";" +
+     "Port =" + Environment.GetEnvironmentVariable("PSQL_PORT_NAME") + ";" +
+     "Password =" + Environment.GetEnvironmentVariable("PSQL_PASSWORD") + ";" +
+     "SSLMode =" + Environment.GetEnvironmentVariable("PSQL_SSL_MODE") + ";" +
+     "Pooling =" + Environment.GetEnvironmentVariable("POOLING_FLAG") + ";" +
+     "Timeout =" + Environment.GetEnvironmentVariable("POOLING_TIMEOUT") + ";" 
+  return new NpgsqlConnection(connString);
 }
 
 ```
