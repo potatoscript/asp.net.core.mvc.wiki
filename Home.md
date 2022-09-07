@@ -30,6 +30,7 @@
 | [Web.config file](https://github.com/potatoscript/asp.net.core.mvc/wiki/Web-config-file)| Create Web config to set maxQueryString |
 | Read values from local.settings.json| `Environment.GetEnvironmentVariable("AzureWebJobsStorage")` |
 | [Json data handling](https://github.com/potatoscript/asp.net.core.mvc/wiki/json-data-handling)| Check double data example |
+| [MemoryStream](https://github.com/potatoscript/asp.net.core.mvc/wiki/memory-stream)| encapsulates data stored as an unsigned byte array, which can reduce the need for temporary buffers and files in an application. The current position of a stream s the position at which the next read or write operation takes place |
 
 1. Cannot use a lambda expression as an argument to a dynamically dispatched operation <br>
    without first casting it to a delegate or expression tree type.<br>
