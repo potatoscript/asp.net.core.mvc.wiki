@@ -38,7 +38,16 @@ public byte[] GetZipFile(string fileValue)
           {
              if (f == blob.Name)
              {
+                MemoryStream ms2 = new MemoryStream();
+                BlobClient blobClient = containerClient.GetBlobClient(blob.Name);
+                blobClient.DownloadTo(ms2);
+                byte[] content = ms2.ToArray();
                 ZipArchiveEntry orderEntry = archive.CreateEntry(file[2]);
+                using (BinaryWriter writer  = new BinaryWriter(orderEntry.Open()))
+                { 
+                   // write the binary data
+                   writer.Write(content);
+                }
              }  
           }
        }
