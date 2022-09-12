@@ -4,7 +4,7 @@
 |---|---|
 | ■ [ZipArchive.CreateEntry](#ZipArchive-CreateEntry)|Add new files to an exsting zip archive|
 | ■ [ZipArchive.Entries](#ZipArchive-Entries)|Retrieve all the files from a zip archive|
-
+| ■ [Working Example](#Working-Example)|Download Unzip Zip|
 
 ### ZipArchive CreateEntry
 [home](#Home)
@@ -131,9 +131,153 @@ using (MemoryStream ms = new MemoryStream())
   return ms2.ToArray();
 }
 ```
+### Working Example
+[home](#Home)
+```c#
+[HttpGet]
+[Route("downloadzip")]
+public async Task<ActionResult> GetZipFile(string fileId, string fileName, string fileType, string yearMonth)
+{
+ // Blobフォルダー検索パラメータ
+            string path = "equipment/cs";
+            if (fileType == "history") path = "equipment-history/cs";
+            if (fileType == "other") path = "equipment-other/cs";
 
+            byte[] result = await this.equipmentCSVLinkService.GetZipFile(fileId, path);
 
+            // 1ﾃﾞｰﾀごとの出力時のZipﾌｧｲﾙ名称設定
+            // 例：fileId = 99  and yearMonth= 202209_100,202208_99 then fDate[0] = 202208
+            string[] fId = fileId.Split(',').ToArray();
+            if(fId.Length == 1)
+            {
+                string[] fDate = yearMonth.Split(',').ToArray();
+                foreach (string d in fDate)
+                {
+                    string[] fDateId = d.Split('_').ToArray();
+                    if (fDateId[1].ToString() == fId[0].ToString())
+                    {
+                        fileName = fDateId[0].ToString() + "_" + fileName;
+                    }
+                }
+            }
+            // Zipﾌｧｲﾙをクライアントに返す
+            return this.File(result, MediaTypeNames.Application.Zip, fileName + ".zip");           
+}
+```
+```c#
+namespace IotRmsWeb.Services.MaintenanceSetting
+{
+    /// <summary>
+    /// その他タブ画面サービスクラス
+    /// </summary>
+    public class MaintenanceSettingService
+    {
+        private readonly ILogger<MaintenanceSettingController> logger;
+        private EquipmentCSVLinkRepository equipmentCSVLinkRepository;
 
+        string connectionString = Environment.GetEnvironmentVariable("IOTRMS_BACKUP_BLOB_ACCOUNT_KEY");
+        string containerName = Environment.GetEnvironmentVariable("IOTRMS_BACKUP_BLOB_ACCOUNT_CONTAINER_NAME");
+
+        /// <summary>
+        /// コンストラクター
+        /// </summary>
+        /// <param name="logger">ロガー</param>
+        public MaintenanceSettingService(ILogger<MaintenanceSettingController> logger)
+        {
+            this.logger = logger;
+            equipmentCSVLinkRepository = new EquipmentCSVLinkRepository(logger);
+        }
+
+        /// <summary>
+        ///  その他タブ画面の装置ZIPﾌｧｲﾙ一覧を取得する
+        ///  　　装置ZIPﾌｧｲﾙ一覧のプルダウン
+        /// </summary>
+        /// <param name="equipmentID">装置ID</param>
+        /// <returns>装置ZIPﾌｧｲﾙ一覧のプルダウンﾃﾞｰﾀ</returns>
+        public IEnumerable<EquipmentCSVLinkEntity> GetCSVLinkEntity(int equipmentID)
+        {
+            return equipmentCSVLinkRepository.GetCSVLinkEntity(equipmentID);
+        }
+
+        /// <summary>
+        /// Azure BLOB からメモリストリームにファイルを解凍してバイト形式で返す
+        /// </summary>
+        /// <param name="fileId">対象ZIPﾌｧｲﾙId</param>
+        /// <param name="path">Blob対象フォルダー</param>
+        /// <returns>バイト形式ファイル</returns>
+        public async Task<byte[]> GetZipFile(string fileId, string path)
+        {
+            BlobServiceClient blobServiceClient = new BlobServiceClient(connectionString);
+            BlobContainerClient containerClient = blobServiceClient.GetBlobContainerClient(containerName);
+
+            MemoryStream ms = new MemoryStream();
+            // ms記録内容を作成する
+            using (ZipArchive archive = new ZipArchive(ms, ZipArchiveMode.Create))
+            {
+                // Blob からターゲット Path ファイルをフェッチする
+                await foreach (BlobItem blob in containerClient.GetBlobsAsync(BlobTraits.None, BlobStates.None, path))
+                {
+                    // コンマ文字列を文字列配列に変換する
+                    string[] csvId = fileId.Split(',').ToArray();
+                    IEnumerable<EquipmentCSVLinkEntity> csvEntity = null;
+                    // 選択したファイルをループする
+                    foreach (string id in csvId)
+                    {
+                        // 対象csvPathを取得する
+                        csvEntity = equipmentCSVLinkRepository.GetCSVpath(int.Parse(id));
+                        foreach (var csv in csvEntity)
+                        {
+                            if (csv.CsvPath == blob.Name)
+                            {
+                                // blob記録作成
+                                // blobﾌｧｲﾙ保存用メモリストリーム作成してﾌｧｲﾙをストリームにダウンロードする
+                                ZipArchive archive_blobFile = BlobFileToMemoryStream(containerClient, blob.Name);
+
+                                // 各ストリームのBlobﾌｧｲﾙを解凍する
+                                foreach (ZipArchiveEntry entry in archive_blobFile.Entries)
+                                {
+                                    if (entry.FullName.EndsWith(".csv", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        // 解凍されたBlobﾌｧｲﾙストリームをメモリストリームに保存する
+                                        MemoryStream ms_unzippedEntryStream = new MemoryStream();
+                                        // 解凍されたBlobﾌｧｲﾙをストリームに仮保存
+                                        Stream unzippedEntryStream = entry.Open();
+                                        unzippedEntryStream.CopyTo(ms_unzippedEntryStream);
+
+                                        // メモリストリームに保存された解凍ﾌｧｲﾙをバイト形式ファイルに作成する
+                                        ZipArchiveEntry ms_Entry = archive.CreateEntry(entry.Name); // Byteﾌｧｲﾙ名を設定する
+                                        // BlobﾌｧｲﾙコンテンツをByteﾌｧｲﾙに追加する
+                                        using (BinaryWriter writer = new BinaryWriter(ms_Entry.Open()))
+                                        {
+                                            // write the binary data
+                                            writer.Write(ms_unzippedEntryStream.ToArray(), 0, ms_unzippedEntryStream.ToArray().Length);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return ms.ToArray();
+        }
+
+        /// <summary>
+        /// Blobﾌｧｲﾙをストリームに展開
+        /// </summary>
+        /// <param name="containerClient">コンテナ</param>
+        /// <param name="blobName">対象BlobﾌｧｲﾙPath</param>
+        /// <returns>zip アーカイブ形式Blobﾌｧｲﾙ</returns>
+        private ZipArchive BlobFileToMemoryStream(BlobContainerClient containerClient, string blobName)
+        {
+            MemoryStream ms_blobFile = new MemoryStream();
+            BlobClient blobClient = containerClient.GetBlobClient(blobName);
+            blobClient.DownloadTo(ms_blobFile);
+            return new ZipArchive(ms_blobFile);
+        }
+    }
+}
+```
 
 
 
