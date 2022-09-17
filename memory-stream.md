@@ -5,6 +5,7 @@
 | ■ [ZipArchive.CreateEntry](#ZipArchive-CreateEntry)|Add new files to an exsting zip archive|
 | ■ [ZipArchive.Entries](#ZipArchive-Entries)|Retrieve all the files from a zip archive|
 | ■ [Working Example](#Working-Example)|Download Unzip Zip|
+| ■ [lean version](#Lean-Version)|Break down the code into separate methods|
 
 ### ZipArchive CreateEntry
 [home](#Home)
@@ -278,7 +279,12 @@ namespace IotRmsWeb.Services.MaintenanceSetting
     }
 }
 ```
+### Lean Version
+[home](#Home)
+1. 
+```c#
 
+```
 
 
 
