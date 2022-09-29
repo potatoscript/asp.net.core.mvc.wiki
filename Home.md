@@ -32,6 +32,7 @@
 | [Json data handling](https://github.com/potatoscript/asp.net.core.mvc/wiki/json-data-handling)| Check double data example |
 | [MemoryStream](https://github.com/potatoscript/asp.net.core.mvc/wiki/memory-stream)| encapsulates data stored as an unsigned byte array, which can reduce the need for temporary buffers and files in an application. The current position of a stream s the position at which the next read or write operation takes place |
 | [Dependency Injection](https://github.com/potatoscript/asp.net.core.mvc/wiki/Dependency-Injection)| https://youtu.be/YR6HkvNBpX4 |
+| [Dictionary](https://github.com/potatoscript/asp.net.core.mvc/wiki/dictionary)| Create dictionary json data for vue.js front end |
 
 1. Cannot use a lambda expression as an argument to a dynamically dispatched operation <br>
    without first casting it to a delegate or expression tree type.<br>
