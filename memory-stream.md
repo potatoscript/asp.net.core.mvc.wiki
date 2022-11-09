@@ -281,14 +281,384 @@ namespace IotRmsWeb.Services.MaintenanceSetting
 ```
 ### Lean Version
 [home](#Home)
-1. 
-```c#
 
+1. Download Files from Azure Blob and Unzip them
+```c#
+namespace IotRmsWeb.Services.Equipment.Impl
+{
+    using System;
+    using System.Collections.Generic;
+    using System.IO;
+    using System.IO.Compression;
+    using System.Threading.Tasks;
+    using Azure.Storage.Blobs;
+    using IotRmsWeb.Commons;
+    using IotRmsWeb.Entities;
+    using IotRmsWeb.Repositories.Main;
+    using IotRmsWeb.Services.Equipment;
+    using Microsoft.Extensions.Logging;
+
+    /// <summary>
+    /// 装置情報過去データCSV出力用サービス
+    /// </summary>
+    public class DownloadZipFileService : IDownloadZipFileService
+    {
+        private readonly ILogger<DownloadZipFileService> logger;
+        private EquipmentCSVLinkRepository equipmentCSVLinkRepository;
+
+        /// <summary>
+        /// コンストラクター
+        /// </summary>
+        /// <param name="logger">ログエントリロガー</param>
+        public DownloadZipFileService(ILogger<DownloadZipFileService> logger)
+        {
+            this.logger = logger;
+            this.equipmentCSVLinkRepository = new EquipmentCSVLinkRepository(this.logger);
+        }
+
+        /// <summary>
+        ///  ハッシュ表ﾌｧｲﾙを取得する
+        /// </summary>
+        /// <param name="equipmentID">装置ID</param>
+        /// <returns>ハッシュ表ﾌｧｲﾙ</returns>
+        public Dictionary<string, List<EquipmentCSVLinkEntity>> GetCSVLinkList(int equipmentID)
+        {
+            IEnumerable<EquipmentCSVLinkEntity> list = this.equipmentCSVLinkRepository.GetCSVLinkEntity(equipmentID);
+
+            // Zipﾌｧｲﾙ一覧をハッシュ表に展開する
+            Dictionary<string, List<EquipmentCSVLinkEntity>> settingItemList = new Dictionary<string, List<EquipmentCSVLinkEntity>>();
+
+            foreach (var item in list)
+            {
+                if (item.DocTypeId == item.TelegramKind.ToString())
+                {
+                    item.CsvPathName = item.EquipmentDataOccurrenceDate + '_' + item.EquipmentName + '_' + item.DocTypeName + ".zip";
+
+                    if (settingItemList.ContainsKey(item.DocTypeName))
+                    {
+                        settingItemList[item.DocTypeName].Add(item);
+                    }
+                    else
+                    {
+                        List<EquipmentCSVLinkEntity> settingItemData = new List<EquipmentCSVLinkEntity>();
+                        settingItemData.Add(item);
+                        settingItemList[item.DocTypeName] = settingItemData;
+                    }
+                }
+                else
+                {
+                    // 空電文種類を作成する
+                    if (!settingItemList.ContainsKey(item.DocTypeName))
+                    {
+                        settingItemList[item.DocTypeName] = new List<EquipmentCSVLinkEntity>();
+                    }
+                }
+            }
+
+            return settingItemList;
+        }
+
+        /// <summary>
+        /// BLOBからダウンロードしたCsvﾌｧｲﾙをバイト形式で取得する
+        /// </summary>
+        /// <param name="fileId">対象ﾌｧｲﾙId</param>
+        /// <param name="abnormalCheck">ダウンロードファイル異常確認</param>
+        /// <returns>バイト形式ファイル</returns>
+        public async Task<byte[]> GetCsvFile(string fileId, bool abnormalCheck)
+        {
+            // 対象ﾌｧｲﾙﾃﾞｰﾀを取得する
+            IEnumerable<EquipmentCSVLinkEntity> csvEntity = this.equipmentCSVLinkRepository.GetZIPpath(fileId);
+
+            var abnormalFile = false;
+            var normalFile = 0;
+
+            using MemoryStream ms = new MemoryStream();
+
+            Dictionary<string, byte[]> unzipFile = new Dictionary<string, byte[]>();
+
+            // ms記録オブジェクトを作成する
+            using (ZipArchive archive = new ZipArchive(ms, ZipArchiveMode.Create))
+            {
+                foreach (EquipmentCSVLinkEntity csv in csvEntity)
+                {
+                    // BlobからダウンロードするZIPファイル一覧の取得
+                    ZipArchive archiveBlob = await this.GetBlobFileAsync(csv.CsvPath);
+
+                    if (archiveBlob == null)
+                    {
+                        // 無ﾌｧｲﾙ異常
+                        abnormalFile = true;
+                        continue;
+                    }
+
+                    // 取ったZIPﾌｧｲﾙを解凍してms記録に保存する
+                    unzipFile = this.UnZipBlob(archiveBlob);
+
+                    if (unzipFile.Count == 0)
+                    {
+                        // 空ﾌｧｲﾙ異常
+                        abnormalFile = true;
+                        continue;
+                    }
+
+                    foreach (var item in unzipFile)
+                    {
+                        // Byteﾌｧｲﾙ名を設定する
+                        ZipArchiveEntry ms_Entry = archive.CreateEntry(item.Key);
+
+                        // BlobﾌｧｲﾙコンテンツをByteﾌｧｲﾙに追加する
+                        using (BinaryWriter writer = new BinaryWriter(ms_Entry.Open()))
+                        {
+                            writer.Write(item.Value, 0, item.Value.Length);
+                        }
+                    }
+
+                    normalFile++;
+                }
+            }
+
+            // 正常のﾌｧｲﾙが無かった時（空ﾌｧｲﾙ又は無Blobﾌｧｲﾙ）０バイトを却する
+            if (normalFile == 0)
+            {
+                return new byte[0];
+            }
+
+            // 一部Blobﾌｧｲﾙが異常時（空ﾌｧｲﾙ又は無Blobﾌｧｲﾙ）１バイトを却する
+            if (abnormalFile == true && abnormalCheck == true)
+            {
+                return new byte[1];
+            }
+
+            return ms.ToArray();
+        }
+
+        /// <summary>
+        /// BlobからダウンロードするZIPファイル一覧の取得
+        /// </summary>
+        /// <param name="fileName">Blob対象ﾌｧｲﾙ名称</param>
+        /// <returns>メモリストリーム記録</returns>
+        private async Task<ZipArchive> GetBlobFileAsync(string fileName)
+        {
+            string connectionString = Environment.GetEnvironmentVariable("IOTRMS_BACKUP_BLOB_CONNECTION_STRING");
+            string containerName = Environment.GetEnvironmentVariable("IOTRMS_BACKUP_BLOB_ACCOUNT_CONTAINER_NAME");
+
+            BlobServiceClient blobServiceClient = new BlobServiceClient(connectionString);
+            BlobContainerClient containerClient = blobServiceClient.GetBlobContainerClient(containerName);
+
+            BlobClient blobClient = containerClient.GetBlobClient(fileName);
+
+            if (blobClient.Exists())
+            {
+                MemoryStream ms_blobFile = new MemoryStream();
+                await blobClient.DownloadToAsync(ms_blobFile);
+                return new ZipArchive(ms_blobFile);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// blobで取得したファイル一覧の解凍してバイト形式ﾌｧｲﾙ作成する
+        /// </summary>
+        /// <param name="archiveBlob">Blobﾌｧｲﾙ</param>
+        /// <returns>バイト形式ﾌｧｲﾙ</returns>
+        private Dictionary<string, byte[]> UnZipBlob(ZipArchive archiveBlob)
+        {
+            Dictionary<string, byte[]> unZippedBlob = new Dictionary<string, byte[]>();
+            if (archiveBlob == null)
+            {
+                return unZippedBlob;
+            }
+
+            // 解凍されたBlobﾌｧｲﾙ保存用メモリストリームを作成する
+            using (MemoryStream ms_unzippedEntryStream = new MemoryStream())
+            {
+                // 各ストリームのBlobﾌｧｲﾙを解凍する
+                foreach (ZipArchiveEntry entry in archiveBlob.Entries)
+                {
+                    // csv拡張子ﾌｧｲﾙ確認・空ファイル確認
+                    if (entry.Length > 0 && entry.FullName.EndsWith(Const.CSV_FILE_NAME_SUFFIX, StringComparison.OrdinalIgnoreCase))
+                    {
+                        // 解凍されたBlobﾌｧｲﾙをストリームに仮保存
+                        Stream unzippedEntryStream = entry.Open();
+                        unzippedEntryStream.CopyTo(ms_unzippedEntryStream);
+                        unZippedBlob[entry.Name] = ms_unzippedEntryStream.ToArray();
+                    }
+                }
+            }
+
+            return unZippedBlob;
+        }
+    }
+}
 ```
 
+2. Download Files from Azure Blob without unzip them
+```c#
+namespace IotRmsWeb.Services.Equipment.Impl
+{
+    using System;
+    using System.Collections.Generic;
+    using System.IO;
+    using System.Threading.Tasks;
+    using ICSharpCode.SharpZipLib.Zip;
+    using IotRmsWeb.Entities;
+    using IotRmsWeb.Repositories.Main;
+    using IotRmsWeb.Services.Equipment;
+    using Microsoft.Azure.Storage;
+    using Microsoft.Azure.Storage.Blob;
+    using Microsoft.Extensions.Logging;
+
+    /// <summary>
+    /// 装置情報過去データCSV出力用サービス
+    /// </summary>
+    public class DownloadZipFileService : IDownloadZipFileService
+    {
+        private readonly ILogger<DownloadZipFileService> logger;
+        private EquipmentCSVLinkRepository equipmentCSVLinkRepository;
+
+        /// <summary>
+        /// コンストラクター
+        /// </summary>
+        /// <param name="logger">ログエントリロガー</param>
+        public DownloadZipFileService(ILogger<DownloadZipFileService> logger)
+        {
+            this.logger = logger;
+            this.equipmentCSVLinkRepository = new EquipmentCSVLinkRepository(this.logger);
+        }
+
+        /// <summary>
+        ///  ハッシュ表ﾌｧｲﾙを取得する
+        /// </summary>
+        /// <param name="equipmentID">装置ID</param>
+        /// <returns>ハッシュ表ﾌｧｲﾙ</returns>
+        public Dictionary<string, List<EquipmentCSVLinkEntity>> GetCSVLinkList(int equipmentID)
+        {
+            IEnumerable<EquipmentCSVLinkEntity> list = this.equipmentCSVLinkRepository.GetCSVLinkEntity(equipmentID);
+
+            // Zipﾌｧｲﾙ一覧をハッシュ表に展開する
+            Dictionary<string, List<EquipmentCSVLinkEntity>> settingItemList = new Dictionary<string, List<EquipmentCSVLinkEntity>>();
+
+            foreach (var item in list)
+            {
+                if (item.DocTypeId == item.TelegramKind.ToString())
+                {
+                    item.CsvPathName = item.EquipmentDataOccurrenceDate + '_' + item.EquipmentName + '_' + item.DocTypeName + ".zip";
+
+                    if (settingItemList.ContainsKey(item.DocTypeName))
+                    {
+                        settingItemList[item.DocTypeName].Add(item);
+                    }
+                    else
+                    {
+                        List<EquipmentCSVLinkEntity> settingItemData = new List<EquipmentCSVLinkEntity>();
+                        settingItemData.Add(item);
+                        settingItemList[item.DocTypeName] = settingItemData;
+                    }
+                }
+                else
+                {
+                    // 空電文種類を作成する
+                    if (!settingItemList.ContainsKey(item.DocTypeName))
+                    {
+                        settingItemList[item.DocTypeName] = new List<EquipmentCSVLinkEntity>();
+                    }
+                }
+            }
+
+            return settingItemList;
+        }
+
+        /// <summary>
+        /// BLOBからダウンロードしたCsvﾌｧｲﾙをバイト形式で取得する
+        /// </summary>
+        /// <param name="fileId">対象ﾌｧｲﾙId</param>
+        /// <param name="abnormalCheck">ダウンロードファイル異常確認</param>
+        /// <returns>バイト形式ファイル</returns>
+        public async Task<byte[]> GetCsvFile(string fileId, bool abnormalCheck)
+        {
+            // 対象ﾌｧｲﾙﾃﾞｰﾀを取得する
+            IEnumerable<EquipmentCSVLinkEntity> csvEntity = this.equipmentCSVLinkRepository.GetZIPpath(fileId);
+
+            var blobFile = 0;
+            var noBlobFile = false;
+
+            using (MemoryStream ms = new MemoryStream())
+            {
+                var zipOutputStream = new ZipOutputStream(ms);
+                foreach (EquipmentCSVLinkEntity csv in csvEntity)
+                {
+                    string[] strlist = csv.CsvPath.Split('/', ' ', StringSplitOptions.RemoveEmptyEntries);
+                    var entry = new ZipEntry(strlist[2]);
+                    
+
+                    // Blobﾌｧｲﾙを取得する
+                    var blob = GetBlobFileAsync(csv.CsvPath);
+
+                    if (blob == null)
+                    {
+                        //無ファイル異常
+                        noBlobFile = true;
+                        continue;
+                    }
+
+                    // ﾌｧｲﾙ名をメモリストリームに書き込む
+                    zipOutputStream.PutNextEntry(entry);
+
+                    // Blobﾌｧｲﾙをメモリストリームにダウンロードする
+                    await blob.DownloadToStreamAsync(zipOutputStream);
+
+                    blobFile++;
+                }
+
+                // Reset memory stream
+                zipOutputStream.Finish();
+                zipOutputStream.IsStreamOwner = false;
+                ms.Position = 0;　
 
 
+                // 無Blobﾌｧｲﾙ時０バイトを却する
+                if (blobFile == 0)
+                {
+                    return new byte[0];
+                }
 
+                // 一部Blobﾌｧｲﾙが無し時１バイトを却する
+                if (noBlobFile == true && abnormalCheck == true)
+                {
+                    return new byte[1];
+                }
 
+                return ms.ToArray();
+            }
+        }
 
+        /// <summary>
+        /// Blobからファイル一覧の取得
+        /// </summary>
+        /// <param name="fileName">Blob対象ﾌｧｲﾙ名称</param>
+        /// <returns>取得したBlobファイル</returns>
+        private CloudBlockBlob GetBlobFileAsync(string fileName)
+        {
+            string connectionString = Environment.GetEnvironmentVariable("IOTRMS_BACKUP_BLOB_CONNECTION_STRING");
+            string containerName = Environment.GetEnvironmentVariable("IOTRMS_BACKUP_BLOB_ACCOUNT_CONTAINER_NAME");
+
+            CloudStorageAccount cloudStorageAccount = CloudStorageAccount.Parse(connectionString);
+            CloudBlobClient cloudBlobClient = cloudStorageAccount.CreateCloudBlobClient();
+            CloudBlobContainer cloudBlobContainer = cloudBlobClient.GetContainerReference(containerName);
+
+            var getBlobFile = cloudBlobContainer.GetBlockBlobReference(fileName);
+
+            if (getBlobFile.Exists() == false)
+            {
+                return null;
+            }
+
+            return getBlobFile;
+        }
+    }
+}
+```
 
